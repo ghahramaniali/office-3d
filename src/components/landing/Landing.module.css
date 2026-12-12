@@ -1,0 +1,644 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  color: #0d1117;
+  background:
+    radial-gradient(50rem 35rem at 85% -10%, rgba(42, 167, 201, 0.28), transparent 60%),
+    radial-gradient(45rem 32rem at 10% 110%, rgba(15, 76, 129, 0.16), transparent 65%),
+    linear-gradient(165deg, #f7f9fc 0%, #e7eef6 48%, #f6f3ee 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 16s ease infinite;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(16, 35, 63, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(70% 70% at 50% 40%, #000 20%, transparent 100%);
+}
+
+/* ------------------------------- particles ------------------------------- */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(15, 76, 129, 0.35);
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0;
+  animation: drift 14s linear infinite;
+}
+
+.particle:nth-child(1) {
+  left: 8%;
+  bottom: -2%;
+  animation-duration: 15s;
+}
+
+.particle:nth-child(2) {
+  left: 22%;
+  bottom: -2%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 12s;
+  animation-delay: 2s;
+  background: rgba(26, 124, 168, 0.55);
+}
+
+.particle:nth-child(3) {
+  left: 38%;
+  bottom: -2%;
+  animation-duration: 17s;
+  animation-delay: 4s;
+}
+
+.particle:nth-child(4) {
+  left: 55%;
+  bottom: -2%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 13s;
+  animation-delay: 1s;
+  background: rgba(42, 167, 201, 0.5);
+}
+
+.particle:nth-child(5) {
+  left: 70%;
+  bottom: -2%;
+  animation-duration: 16s;
+  animation-delay: 5s;
+}
+
+.particle:nth-child(6) {
+  left: 84%;
+  bottom: -2%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 11s;
+  animation-delay: 3s;
+  background: rgba(15, 76, 129, 0.45);
+}
+
+.particle:nth-child(7) {
+  left: 93%;
+  bottom: -2%;
+  animation-duration: 18s;
+  animation-delay: 6s;
+}
+
+/* -------------------------------- topbar --------------------------------- */
+.topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1.4rem 3.5rem;
+  animation: fadeDown 0.7s ease both;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.logoBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #d5e2ef;
+  border-radius: 0.85rem;
+  box-shadow: 0 8px 24px -12px rgba(16, 35, 63, 0.25);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand:hover .logoBox {
+  transform: translateY(-2px) rotate(-4deg);
+  box-shadow: 0 12px 28px -10px rgba(15, 76, 129, 0.35);
+}
+
+/* --------------------------------- hero ---------------------------------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 3rem;
+  width: min(72rem, 100%);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem 3.5rem 4rem;
+}
+
+.copy {
+  min-width: 0;
+  animation: rise 0.8s ease both;
+}
+
+.title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.2rem, 2.45vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.titleAccent {
+  background: linear-gradient(90deg, #238636 0%, #3fb950 50%, #238636 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shineText 5s linear infinite;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 0 0 2.4rem;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 2.1;
+  color: rgba(16, 35, 63, 0.72);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+:global(html[dir="ltr"]) .loginButton svg {
+  transform: scaleX(-1);
+}
+
+.loginButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 2.4rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: #0d1117;
+  border: 0;
+  border-radius: 1rem;
+  box-shadow:
+    0 14px 30px -12px rgba(16, 35, 63, 0.45),
+    0 6px 14px -6px rgba(16, 35, 63, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: rise 0.8s 0.15s ease both;
+  overflow: hidden;
+}
+
+.loginButton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: sweep 3.6s ease-in-out infinite;
+}
+
+.loginButton:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 24px 44px -14px rgba(15, 76, 129, 0.4),
+    0 8px 18px -6px rgba(16, 35, 63, 0.25);
+}
+
+.loginButton svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.2s ease;
+}
+
+.loginButton:hover svg {
+  transform: translateX(-4px);
+}
+
+.loginButton > :not(svg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------- visual ---------------------------------- */
+.visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24rem;
+  animation: rise 1s 0.2s ease both;
+}
+
+.visualGlow {
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, rgba(42, 167, 201, 0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.orbit {
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(15, 76, 129, 0.4) 40deg,
+    transparent 90deg,
+    transparent 180deg,
+    rgba(42, 167, 201, 0.45) 230deg,
+    transparent 290deg
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: spin 14s linear infinite;
+  opacity: 0.8;
+}
+
+.tower {
+  position: relative;
+  width: min(20rem, 80%);
+  filter: drop-shadow(0 24px 32px rgba(16, 35, 63, 0.16));
+  animation: float 6s ease-in-out infinite;
+}
+
+.floors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.floor {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.1rem;
+  background: #fff;
+  border: 1px solid #d5e2ef;
+  border-radius: 0.9rem;
+  box-shadow: 0 12px 28px -16px rgba(16, 35, 63, 0.28);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.floor:hover {
+  border-color: #2da44e;
+  background: #f3f8fc;
+  z-index: 1;
+}
+
+.floor:nth-child(1) {
+  transform: translateX(-1.6rem);
+  animation: float 5.5s ease-in-out infinite;
+}
+
+.floor:nth-child(2) {
+  transform: translateX(0.9rem);
+  animation: float 5.5s 0.4s ease-in-out infinite;
+}
+
+.floor:nth-child(3) {
+  transform: translateX(-0.7rem);
+  animation: float 5.5s 0.8s ease-in-out infinite;
+}
+
+.floor:nth-child(4) {
+  transform: translateX(1.5rem);
+  animation: float 5.5s 1.2s ease-in-out infinite;
+}
+
+.floor:nth-child(1):hover {
+  transform: translateX(-1.6rem) translateY(-4px) scale(1.03);
+}
+
+.floor:nth-child(2):hover {
+  transform: translateX(0.9rem) translateY(-4px) scale(1.03);
+}
+
+.floor:nth-child(3):hover {
+  transform: translateX(-0.7rem) translateY(-4px) scale(1.03);
+}
+
+.floor:nth-child(4):hover {
+  transform: translateX(1.5rem) translateY(-4px) scale(1.03);
+}
+
+.floorIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex-shrink: 0;
+  color: #238636;
+  background: rgba(15, 76, 129, 0.1);
+  border-radius: 0.65rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.floor:hover .floorIcon {
+  color: #fff;
+  background: #238636;
+}
+
+.floorName {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+/* ------------------------------- features -------------------------------- */
+.featuresWrap {
+  position: relative;
+  z-index: 1;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 0 3.5rem 3.5rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.feature {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.4rem;
+  background: #fff;
+  border: 1px solid #e1e9f2;
+  border-radius: 1.2rem;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: rise 0.7s ease both;
+}
+
+.feature:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.feature:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.feature:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+.feature:hover {
+  transform: translateY(-6px);
+  background: #f7fbfe;
+  border-color: #c5d7e8;
+  box-shadow: 0 20px 40px -22px rgba(16, 35, 63, 0.35);
+}
+
+.featureHead {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.featureIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex-shrink: 0;
+  color: #238636;
+  background: rgba(15, 76, 129, 0.08);
+  border: 1px solid rgba(15, 76, 129, 0.16);
+  border-radius: 0.85rem;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.feature:hover .featureIcon {
+  transform: scale(1.1) rotate(-4deg);
+  color: #fff;
+  background: #238636;
+}
+
+.feature h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.95;
+  color: #526277;
+}
+
+/* -------------------------------- footer --------------------------------- */
+.footer {
+  position: relative;
+  z-index: 1;
+  padding: 1.2rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ------------------------------- a11y focus ------------------------------ */
+.loginButton:focus-visible,
+.floor:focus-visible {
+  outline: 2px solid #2da44e;
+  outline-offset: 3px;
+}
+
+/* ------------------------------- animations ------------------------------- */
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.75rem;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes shineText {
+  to {
+    background-position: -200% center;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    left: -60%;
+  }
+  55%,
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-92vh) scale(1.1);
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    padding: 1.1rem 1.4rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem 1.4rem 3rem;
+    gap: 2.5rem;
+  }
+
+  .visual {
+    order: -1;
+    min-height: auto;
+  }
+
+  .tower {
+    width: min(17rem, 90%);
+  }
+
+  .orbit {
+    width: 21rem;
+    height: 21rem;
+  }
+
+  .featuresWrap {
+    padding: 0 1.4rem 2.5rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(1.05rem, 5.4vw, 1.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .topbar,
+  .copy,
+  .titleAccent,
+  .loginButton,
+  .loginButton::after,
+  .visual,
+  .visualGlow,
+  .orbit,
+  .tower,
+  .floor,
+  .feature,
+  .particle {
+    animation: none !important;
+  }
+}

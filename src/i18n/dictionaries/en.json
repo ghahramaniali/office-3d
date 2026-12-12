@@ -1,0 +1,128 @@
+{
+  "company": {
+    "name": "GitHub Company",
+    "description": "Interactive 3D view of the GitHub Company office: ground floor and first floor"
+  },
+  "meta": {
+    "landing": "3D view | {name}",
+    "home": "Floors | {name}",
+    "login": "Sign in | {name}",
+    "floor": "{title} | {name}",
+    "floorNotFound": "Floor not found",
+    "notFound": "Page not found"
+  },
+  "common": {
+    "close": "Close",
+    "back": "Back",
+    "backHome": "Back to home",
+    "home": "Home",
+    "loading": "Loading",
+    "sections": "{count} spaces",
+    "copyright": "{name} — All rights reserved ©2026"
+  },
+  "locale": {
+    "label": "Language",
+    "fa": "فارسی",
+    "en": "English"
+  },
+  "landing": {
+    "titleBefore": "",
+    "titleAccent": "3D",
+    "titleAfter": "view of {name}",
+    "lead": "Explore both floors of the office, from reception and meeting rooms to the team workspace. Rotate, zoom, and look at each space up close. Sign in for the full view.",
+    "login": "Sign in to the office",
+    "featuresLabel": "Features",
+    "floors": ["Ground floor", "First floor"],
+    "features": [
+      {
+        "title": "Interactive 3D view",
+        "description": "Rotate and zoom the office floors and see them up close."
+      },
+      {
+        "title": "Secure access",
+        "description": "The full view is available only to authorized staff."
+      },
+      {
+        "title": "Floor guide",
+        "description": "Choose a floor to see the spaces on it."
+      }
+    ]
+  },
+  "login": {
+    "titleBefore": "",
+    "titleAccent": "3D",
+    "titleAfter": "view of {name}",
+    "lead": "Sign in with your staff account to see the office floors.",
+    "points": [
+      "Interactive view of the ground floor and first floor",
+      "Sign-in for authorized staff",
+      "A guide for each floor"
+    ],
+    "heading": "Sign in",
+    "subheading": "Enter your email and password",
+    "email": "Email",
+    "emailPlaceholder": "Enter your email",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submitting": "Signing in",
+    "submit": "Sign in to the office",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Password is required",
+    "passwordShort": "Password must be at least 6 characters",
+    "successTitle": "Signed in",
+    "success": "You are signed in",
+    "failureTitle": "Sign-in failed",
+    "failure": "Could not sign in",
+    "sample": "Sample account"
+  },
+  "header": {
+    "menu": "Floor list",
+    "backHome": "Back to home",
+    "logout": "Sign out",
+    "sidebarTitle": "Office floors"
+  },
+  "floors": {
+    "ground": {
+      "title": "Ground floor",
+      "viewerLabel": "Ground floor of {name}"
+    },
+    "first": {
+      "title": "First floor",
+      "viewerLabel": "First floor of {name}"
+    }
+  },
+  "sections": {
+    "reception": "Reception",
+    "lobby": "Lobby",
+    "meeting": "Meeting room",
+    "waiting": "Guest waiting",
+    "workspace": "Open workspace",
+    "engineering": "Engineering",
+    "management": "Management",
+    "break": "Break room"
+  },
+  "building": {
+    "kicker": "Spaces on this floor"
+  },
+  "viewer": {
+    "hint": "Drag to rotate · Scroll to zoom",
+    "loading": "Loading the 3D model…",
+    "errorTitle": "The 3D model did not load",
+    "missingFile": "The model file was not found. The server returned HTML instead of a GLB file."
+  },
+  "auth": {
+    "invalidCredentials": "The email or password is incorrect",
+    "timeout": "The sign-in request timed out. Try again.",
+    "network": "Could not reach the sign-in service. Start the auth server and try again.",
+    "failed": "Could not sign in",
+    "notCompleted": "Sign-in did not complete"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page is not part of the office.",
+    "home": "Back to the start"
+  }
+}

@@ -1,0 +1,373 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 35, 63, 0.96) 0%,
+    rgba(15, 76, 129, 0.96) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 30px -12px rgba(16, 35, 63, 0.28);
+}
+
+.container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+/* -------------------------- start (back button) -------------------------- */
+.start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+/* ------------------------------ brand/title ------------------------------ */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.logoTile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand:hover .logoTile {
+  transform: rotate(-5deg) scale(1.05);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.45);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(15px, 2.2vw, 24px);
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-shadow: rgba(42, 167, 201, 0.35) 0 2px 16px;
+}
+
+/* -------------------------------- actions -------------------------------- */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.ghostButton,
+.logoutButton,
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ghostButton,
+.logoutButton {
+  padding: 0.5rem 1.15rem;
+}
+
+.menuButton {
+  width: 44px;
+  padding: 0;
+}
+
+.ghostButton:hover,
+.menuButton:hover {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45);
+}
+
+.logoutButton {
+  background: rgba(248, 113, 113, 0.18);
+  border-color: rgba(252, 165, 165, 0.35);
+}
+
+.logoutButton:hover {
+  background: rgba(248, 113, 113, 0.34);
+  border-color: rgba(254, 202, 202, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -8px rgba(127, 29, 29, 0.55);
+}
+
+.logoutIcon {
+  transform: rotate(180deg);
+}
+
+.ghostButton:active,
+.logoutButton:active,
+.menuButton:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.ghostButton:focus-visible,
+.logoutButton:focus-visible,
+.menuButton:focus-visible,
+.closeButton:focus-visible,
+.floorItem:focus-visible,
+.sidebarFooter:focus-visible {
+  outline: 2px solid #3fb950;
+  outline-offset: 2px;
+}
+
+/* -------------------------------- overlay -------------------------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 35, 63, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* -------------------------------- sidebar -------------------------------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  height: 100dvh;
+  padding: 80px 0 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #0d1117 0%, #3fb950 100%);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.16);
+  animation: slideInFromStart 0.3s ease;
+}
+
+:global(html[dir="rtl"]) .sidebar {
+  box-shadow: -12px 0 40px -12px rgba(16, 35, 63, 0.35);
+}
+
+:global(html[dir="ltr"]) .sidebar {
+  box-shadow: 12px 0 40px -12px rgba(16, 35, 63, 0.35);
+}
+
+.closeButton {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: rotate(90deg);
+}
+
+.sidebarTitle {
+  margin: 0 0 40px;
+  padding: 0 20px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sidebarNav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+.floorItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 18px 30px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  text-align: right;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.floorItem:last-child {
+  border-bottom: 0;
+}
+
+.floorItem:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(-4px);
+}
+
+.chevron {
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+}
+
+.floorItem:hover .chevron {
+  transform: rotate(180deg) translateX(-4px);
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  padding: 16px 30px 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  transition: color 0.2s ease;
+}
+
+.sidebarFooter:hover {
+  color: #fff;
+}
+
+/* -------------------------------- keyframes -------------------------------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromStart {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+:global(html[dir="rtl"]) .sidebar {
+  animation-name: slideInFromStartRtl;
+}
+
+@keyframes slideInFromStartRtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* -------------------------------- responsive ------------------------------- */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.75rem 0.75rem;
+  }
+
+  .container {
+    padding: 0 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .label {
+    display: none;
+  }
+
+  .ghostButton,
+  .logoutButton {
+    min-width: 44px;
+    padding: 0.5rem;
+    border-radius: 999px;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .logoTile {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .sidebar {
+    width: min(320px, 85vw);
+  }
+}
+
+@media (max-width: 480px) {
+  .logoTile {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .title {
+    letter-spacing: 0;
+    line-height: 1.25;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .sidebar {
+    animation: none;
+  }
+}

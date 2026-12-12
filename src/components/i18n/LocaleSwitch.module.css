@@ -1,0 +1,52 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem;
+  border: 1px solid rgba(16, 35, 63, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.option {
+  min-width: 4.2rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.option:hover {
+  color: #0d1117;
+}
+
+.active {
+  color: #fff;
+  background: #0d1117;
+}
+
+.option:focus-visible {
+  outline: 2px solid #2da44e;
+  outline-offset: 2px;
+}
+
+.onDark {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.onDark .option {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.onDark .option:hover {
+  color: #fff;
+}
+
+.onDark .active {
+  color: #0d1117;
+  background: #fff;
+}
