@@ -82,7 +82,8 @@
     "menu": "Floor list",
     "backHome": "Back to home",
     "logout": "Sign out",
-    "sidebarTitle": "Office floors"
+    "sidebarTitle": "Office floors",
+    "floors": "Floors"
   },
   "floors": {
     "ground": {

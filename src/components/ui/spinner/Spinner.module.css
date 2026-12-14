@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background: #fff;
+  background: var(--color-bg-primary);
 }
 
 .page {
@@ -34,7 +34,7 @@
   position: absolute;
   border-radius: 50%;
   border: var(--spinner-thickness) solid transparent;
-  border-top-color: #0d1117;
+  border-top-color: var(--color-secondary);
   animation: spin 1.1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
 }
 
@@ -44,21 +44,21 @@
 
 .ring:nth-child(2) {
   inset: 12.5%;
-  border-top-color: #2da44e;
+  border-top-color: var(--color-primary-hover);
   animation-duration: 0.9s;
   animation-direction: reverse;
 }
 
 .ring:nth-child(3) {
   inset: 25%;
-  border-top-color: #3fb950;
+  border-top-color: var(--color-primary-light);
   animation-duration: 1.3s;
 }
 
 .label {
   margin: 0;
   font-size: 0.95rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 @keyframes spin {

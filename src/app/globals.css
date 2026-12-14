@@ -1,3 +1,5 @@
+@import "../styles/theme.css";
+
 /* ------------------------------ Kalameh font ----------------------------- */
 @font-face {
   font-family: "Kalameh";
@@ -36,11 +38,6 @@
 /* --------------------------------- tokens -------------------------------- */
 :root {
   --header-height: 80px;
-  --brand-dark: #0d1117;
-  --brand-blue: #2da44e;
-  --brand-indigo: #238636;
-  --text-strong: #0f172a;
-  --text-muted: #64748b;
 }
 
 /* ---------------------------------- reset -------------------------------- */
@@ -63,8 +60,8 @@ html {
 }
 
 body {
-  color: var(--text-strong);
-  background: #fff;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -94,38 +91,38 @@ canvas {
   align-items: center;
   justify-content: center;
   padding: 32px 24px;
-  background: #fff;
+  background: var(--color-bg-primary);
 }
 
 .model-error > div {
   max-width: 520px;
   text-align: center;
-  color: #1e293b;
+  color: var(--color-text-secondary);
 }
 
 .model-error h3 {
   margin: 0 0 12px;
   font-size: 1.25rem;
-  color: var(--brand-dark);
+  color: var(--color-secondary);
 }
 
 .model-error p {
   margin: 0 0 12px;
   line-height: 1.8;
-  color: #475569;
+  color: var(--color-text-muted);
 }
 
 .model-error code {
   display: inline-block;
   padding: 8px 12px;
-  border-radius: 8px;
-  background: #f1f5f9;
-  color: #0f172a;
+  border-radius: var(--border-radius-md);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
   font-size: 0.9rem;
   direction: ltr;
 }
 
 /* --------------------------------- misc ---------------------------------- */
 ::selection {
-  background: rgba(26, 124, 168, 0.22);
+  background: rgba(42, 167, 201, 0.22);
 }

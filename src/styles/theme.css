@@ -1,0 +1,67 @@
+:root {
+  --color-primary: #238636;
+  --color-primary-light: #3fb950;
+  --color-primary-hover: #2da44e;
+  --color-primary-dark: #1f7b30;
+
+  --color-secondary: #0d1117;
+  --color-secondary-light: #1a1e24;
+
+  --color-accent-blue: #2aa7c9;
+  --color-accent-blue-dark: #1a7ca8;
+  --color-accent-blue-light: #42a7c9;
+
+  --color-accent-navy: #10233f;
+  --color-accent-navy-light: #0f4c81;
+  --color-header-start: rgba(35, 134, 54, 0.96);
+  --color-header-end: rgba(42, 167, 201, 0.96);
+
+  --color-text-primary: #0d1117;
+  --color-text-secondary: #24364d;
+  --color-text-muted: #64748b;
+  --color-text-muted-light: #7b8ba1;
+  --color-text-disabled: #a8b3c1;
+
+  --color-bg-primary: #fff;
+  --color-bg-secondary: #f7f9fc;
+  --color-bg-tertiary: #f4f7fb;
+  --color-bg-hover: #f3f8fc;
+  --color-bg-overlay: rgba(16, 35, 63, 0.45);
+
+  --color-border-primary: #d5e2ef;
+  --color-border-secondary: #e1e9f2;
+  --color-border-focus: var(--color-primary-hover);
+  --color-border-error: #fca5a5;
+
+  --color-error: #b42318;
+  --color-error-bg: rgba(248, 113, 113, 0.18);
+  --color-error-border: rgba(252, 165, 165, 0.35);
+
+  --color-surface-transparent: rgba(255, 255, 255, 0.14);
+  --color-surface-glass: rgba(255, 255, 255, 0.26);
+
+  --gradient-header: linear-gradient(90deg, var(--color-header-start) 0%, var(--color-header-end) 100%);
+  --gradient-sidebar: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary-light) 100%);
+  --gradient-landing: radial-gradient(50rem 35rem at 85% -10%, rgba(42, 167, 201, 0.28), transparent 60%), radial-gradient(45rem 32rem at 10% 110%, rgba(15, 76, 129, 0.16), transparent 65%), linear-gradient(165deg, #f7f9fc 0%, #e7eef6 48%, #f6f3ee 100%);
+  --gradient-accent: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 50%, var(--color-primary) 100%);
+
+  --shadow-sm: 0 8px 18px -10px rgba(16, 35, 63, 0.25);
+  --shadow-md: 0 12px 28px -16px rgba(16, 35, 63, 0.28);
+  --shadow-lg: 0 18px 40px -24px rgba(16, 35, 63, 0.35);
+  --shadow-xl: 0 20px 40px -22px rgba(16, 35, 63, 0.35);
+  --shadow-button: 0 14px 30px -12px rgba(16, 35, 63, 0.45);
+  --shadow-header: 0 10px 30px -12px rgba(16, 35, 63, 0.28);
+  --shadow-sidebar: 12px 0 40px -12px rgba(16, 35, 63, 0.35);
+
+  --border-radius-sm: 0.65rem;
+  --border-radius-md: 0.8rem;
+  --border-radius-lg: 0.9rem;
+  --border-radius-xl: 1rem;
+  --border-radius-2xl: 1.2rem;
+  --border-radius-full: 999px;
+
+  --blur-sm: 3px;
+  --blur-md: 8px;
+  --blur-lg: 14px;
+  --blur-xl: 24px;
+}

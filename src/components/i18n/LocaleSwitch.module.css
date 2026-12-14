@@ -1,17 +1,18 @@
 .switch {
   display: inline-flex;
   align-items: center;
+  width: 100%;
   padding: 0.2rem;
   border: 1px solid rgba(16, 35, 63, 0.14);
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(8px);
+  backdrop-filter: var(--blur-md);
 }
 
 .option {
-  min-width: 4.2rem;
+  flex: 1;
   padding: 0.35rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   color: #334155;
   font-size: 0.82rem;
   font-weight: 700;
@@ -20,16 +21,16 @@
 }
 
 .option:hover {
-  color: #0d1117;
+  color: var(--color-text-primary);
 }
 
 .active {
   color: #fff;
-  background: #0d1117;
+  background: var(--color-text-primary);
 }
 
 .option:focus-visible {
-  outline: 2px solid #2da44e;
+  outline: 2px solid var(--color-primary-hover);
   outline-offset: 2px;
 }
 
@@ -47,6 +48,6 @@
 }
 
 .onDark .active {
-  color: #0d1117;
-  background: #fff;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
 }

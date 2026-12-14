@@ -4,11 +4,8 @@
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  color: #0d1117;
-  background:
-    radial-gradient(50rem 35rem at 85% -10%, rgba(42, 167, 201, 0.28), transparent 60%),
-    radial-gradient(45rem 32rem at 10% 110%, rgba(15, 76, 129, 0.16), transparent 65%),
-    linear-gradient(165deg, #f7f9fc 0%, #e7eef6 48%, #f6f3ee 100%);
+  color: var(--color-text-primary);
+  background: var(--gradient-landing);
   background-size: 200% 200%;
   animation: gradientShift 16s ease infinite;
 }
@@ -137,10 +134,10 @@
   width: 2.6rem;
   height: 2.6rem;
   flex-shrink: 0;
-  background: #fff;
-  border: 1px solid #d5e2ef;
-  border-radius: 0.85rem;
-  box-shadow: 0 8px 24px -12px rgba(16, 35, 63, 0.25);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
@@ -151,22 +148,22 @@
   padding: 0.6rem 1.3rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #0d1117;
-  background: #fff;
-  border: 1px solid #d5e2ef;
-  border-radius: 999px;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-full);
   backdrop-filter: blur(8px);
   transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .backLink:hover {
-  background: #f3f8fc;
-  border-color: #2da44e;
+  background: var(--color-bg-hover);
+  border-color: var(--color-primary-hover);
   transform: translateY(-2px);
 }
 
 .backLink:focus-visible {
-  outline: 2px solid #2da44e;
+  outline: 2px solid var(--color-primary-hover);
   outline-offset: 3px;
 }
 
@@ -231,7 +228,7 @@
   align-items: center;
   gap: 0.75rem;
   font-size: 1rem;
-  color: #24364d;
+  color: var(--color-text-secondary);
 }
 
 .pointIcon {
@@ -242,8 +239,8 @@
   height: 1.7rem;
   flex-shrink: 0;
   color: #fff;
-  background: #238636;
-  border-radius: 50%;
+  background: var(--color-primary);
+  border-radius: var(--border-radius-full);
   box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.14);
 }
 
@@ -256,10 +253,10 @@
   min-width: 0;
   justify-self: start;
   padding: 2.25rem;
-  border-radius: 1.5rem;
-  background: #fff;
-  border: 1px solid #e1e9f2;
-  box-shadow: 0 18px 40px -24px rgba(16, 35, 63, 0.35);
+  border-radius: var(--border-radius-2xl);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-secondary);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
   animation: rise 0.9s 0.15s ease both;
 }
@@ -276,23 +273,23 @@
   width: 3.25rem;
   height: 3.25rem;
   margin: 0 auto 1rem;
-  color: #238636;
+  color: var(--color-primary);
   background: rgba(15, 76, 129, 0.08);
   border: 1px solid rgba(15, 76, 129, 0.16);
-  border-radius: 1rem;
+  border-radius: var(--border-radius-xl);
 }
 
 .head h2 {
   margin: 0 0 0.4rem;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #0d1117;
+  color: var(--color-text-primary);
 }
 
 .head p {
   margin: 0;
   font-size: 0.95rem;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .form {
@@ -310,7 +307,7 @@
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #24364d;
+  color: var(--color-text-secondary);
 }
 
 .inputWrap {
@@ -323,13 +320,13 @@
   inset-inline-start: 0.95rem;
   transform: translateY(-50%);
   display: flex;
-  color: #7b8ba1;
+  color: var(--color-text-muted-light);
   pointer-events: none;
   transition: color 0.2s ease;
 }
 
 .inputWrap:focus-within .inputIcon {
-  color: #238636;
+  color: var(--color-primary);
 }
 
 .inputWrap input {
@@ -337,12 +334,12 @@
   padding-block: 0.8rem;
   padding-inline: 1rem 2.85rem;
   font: inherit;
-  color: #0d1117;
+  color: var(--color-text-primary);
   direction: ltr;
   text-align: right;
-  background: #f4f7fb;
-  border: 1px solid #d5e2ef;
-  border-radius: 0.8rem;
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-md);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -351,24 +348,24 @@
 }
 
 .inputWrap input::placeholder {
-  color: #7b8ba1;
+  color: var(--color-text-muted-light);
 }
 
 .inputWrap input:focus {
   outline: none;
-  background: #fff;
-  border-color: #2da44e;
+  background: var(--color-bg-primary);
+  border-color: var(--color-primary-hover);
   box-shadow: 0 0 0 3px rgba(26, 124, 168, 0.2);
 }
 
 .inputWrap input.invalid {
-  border-color: #fca5a5;
+  border-color: var(--color-border-error);
 }
 
 .error {
   margin: 0.35rem 0 0;
   font-size: 0.85rem;
-  color: #b42318;
+  color: var(--color-error);
 }
 
 .reveal {
@@ -380,18 +377,18 @@
   padding: 0;
   background: none;
   border: 0;
-  color: #7b8ba1;
+  color: var(--color-text-muted-light);
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .reveal:hover,
 .reveal:focus-visible {
-  color: #238636;
+  color: var(--color-primary);
 }
 
 .reveal:focus-visible {
-  outline: 2px solid #2da44e;
+  outline: 2px solid var(--color-primary-hover);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -409,13 +406,11 @@
   font-size: 1.05rem;
   font-weight: 700;
   color: #fff;
-  background: #0d1117;
+  background: var(--color-secondary);
   border: 0;
-  border-radius: 0.9rem;
+  border-radius: var(--border-radius-lg);
   cursor: pointer;
-  box-shadow:
-    0 14px 30px -12px rgba(16, 35, 63, 0.4),
-    0 6px 14px -6px rgba(16, 35, 63, 0.18);
+  box-shadow: var(--shadow-button);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
   overflow: hidden;
 }
@@ -493,7 +488,7 @@
   font-size: 0.82rem;
   line-height: 1.8;
   text-align: center;
-  color: #57606a;
+  color: var(--color-text-muted);
 }
 
 .hint code {
@@ -507,7 +502,7 @@
   margin: 1.75rem 0 0;
   font-size: 0.85rem;
   text-align: center;
-  color: #7b8ba1;
+  color: var(--color-text-muted-light);
 }
 
 .blob {
@@ -516,7 +511,7 @@
   left: -9rem;
   width: 18rem;
   height: 18rem;
-  background: #3fb950;
+  background: var(--color-primary-light);
   border-radius: 50%;
   filter: blur(60px);
   opacity: 0.22;
@@ -528,7 +523,7 @@
 .submit:focus-visible,
 .backLink:focus-visible,
 .inputWrap input:focus-visible {
-  outline: 2px solid #2da44e;
+  outline: 2px solid var(--color-primary-hover);
   outline-offset: 3px;
 }
 

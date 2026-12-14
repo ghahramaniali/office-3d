@@ -82,7 +82,8 @@
     "menu": "فهرست طبقات",
     "backHome": "بازگشت به صفحه اصلی",
     "logout": "خروج از حساب",
-    "sidebarTitle": "طبقات دفتر"
+    "sidebarTitle": "طبقات دفتر",
+    "floors": "طبقات"
   },
   "floors": {
     "ground": {

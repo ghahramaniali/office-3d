@@ -7,15 +7,11 @@
   align-items: center;
   padding: 0.75rem 1.5rem;
   color: #fff;
-  background: linear-gradient(
-    90deg,
-    rgba(16, 35, 63, 0.96) 0%,
-    rgba(15, 76, 129, 0.96) 100%
-  );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--gradient-header);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 30px -12px rgba(16, 35, 63, 0.28);
+  box-shadow: var(--shadow-header);
 }
 
 .container {
@@ -53,9 +49,9 @@
   width: 2.5rem;
   height: 2.5rem;
   flex-shrink: 0;
-  background: #fff;
+  background: var(--color-bg-primary);
   border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 0.75rem;
+  border-radius: var(--border-radius-lg);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -79,16 +75,8 @@
 }
 
 /* -------------------------------- actions -------------------------------- */
-.actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  min-width: 0;
-}
 
 .ghostButton,
-.logoutButton,
 .menuButton {
   display: inline-flex;
   align-items: center;
@@ -99,11 +87,11 @@
   font-size: 15px;
   font-weight: 600;
   color: #fff;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--color-surface-transparent);
   border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--border-radius-full);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
   cursor: pointer;
   transition:
     background 0.25s ease,
@@ -112,8 +100,7 @@
     border-color 0.25s ease;
 }
 
-.ghostButton,
-.logoutButton {
+.ghostButton {
   padding: 0.5rem 1.15rem;
 }
 
@@ -124,41 +111,23 @@
 
 .ghostButton:hover,
 .menuButton:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: var(--color-surface-glass);
   border-color: rgba(255, 255, 255, 0.45);
   transform: translateY(-2px);
   box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45);
 }
 
-.logoutButton {
-  background: rgba(248, 113, 113, 0.18);
-  border-color: rgba(252, 165, 165, 0.35);
-}
-
-.logoutButton:hover {
-  background: rgba(248, 113, 113, 0.34);
-  border-color: rgba(254, 202, 202, 0.6);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px -8px rgba(127, 29, 29, 0.55);
-}
-
-.logoutIcon {
-  transform: rotate(180deg);
-}
-
 .ghostButton:active,
-.logoutButton:active,
 .menuButton:active {
   transform: translateY(0) scale(0.97);
 }
 
 .ghostButton:focus-visible,
-.logoutButton:focus-visible,
 .menuButton:focus-visible,
 .closeButton:focus-visible,
 .floorItem:focus-visible,
-.sidebarFooter:focus-visible {
-  outline: 2px solid #3fb950;
+.actionItem:focus-visible {
+  outline: 2px solid var(--color-primary-light);
   outline-offset: 2px;
 }
 
@@ -166,9 +135,9 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(16, 35, 63, 0.45);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: var(--color-bg-overlay);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
   z-index: 999;
   animation: fadeIn 0.3s ease;
 }
@@ -183,9 +152,9 @@
   flex-direction: column;
   width: 320px;
   height: 100dvh;
-  padding: 80px 0 20px;
+  padding: 80px 0 0;
   color: #fff;
-  background: linear-gradient(135deg, #0d1117 0%, #3fb950 100%);
+  background: var(--gradient-sidebar);
   border-inline-end: 1px solid rgba(255, 255, 255, 0.16);
   animation: slideInFromStart 0.3s ease;
 }
@@ -195,93 +164,141 @@
 }
 
 :global(html[dir="ltr"]) .sidebar {
-  box-shadow: 12px 0 40px -12px rgba(16, 35, 63, 0.35);
+  box-shadow: var(--shadow-sidebar);
+}
+
+.sidebarHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .closeButton {
-  position: absolute;
-  top: 20px;
-  inset-inline-end: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius-md);
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .closeButton:hover {
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.2);
   transform: rotate(90deg);
 }
 
 .sidebarTitle {
-  margin: 0 0 40px;
-  padding: 0 20px;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
-  text-align: center;
+  letter-spacing: 0.3px;
 }
 
 .sidebarNav {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
+  padding: 24px 16px;
   scrollbar-width: thin;
+}
+
+.navSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navSectionTitle {
+  padding: 0 12px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .floorItem {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   width: 100%;
-  padding: 18px 30px;
+  padding: 12px 14px;
   font: inherit;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 500;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.9);
   text-align: right;
-  background: none;
+  background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-md);
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.floorItem:last-child {
-  border-bottom: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .floorItem:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
   transform: translateX(-4px);
 }
 
-.chevron {
-  transform: rotate(180deg);
-  transition: transform 0.2s ease;
+.floorIcon {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.7);
 }
 
-.floorItem:hover .chevron {
-  transform: rotate(180deg) translateX(-4px);
+.floorItem:hover .floorIcon {
+  color: #fff;
 }
 
 .sidebarFooter {
-  margin-top: auto;
-  padding: 16px 30px 0;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.8);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  transition: color 0.2s ease;
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.15);
 }
 
-.sidebarFooter:hover {
+.actionSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  background: transparent;
+  border: 0;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+}
+
+.actionItem:hover {
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
+}
+
+.localeWrapper {
+  padding: 8px 0;
+}
+
+.actionItem:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
 }
 
 /* -------------------------------- keyframes -------------------------------- */
@@ -331,8 +348,7 @@
     display: none;
   }
 
-  .ghostButton,
-  .logoutButton {
+  .ghostButton {
     min-width: 44px;
     padding: 0.5rem;
     border-radius: 999px;

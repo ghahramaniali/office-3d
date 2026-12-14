@@ -4,11 +4,8 @@
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  color: #0d1117;
-  background:
-    radial-gradient(50rem 35rem at 85% -10%, rgba(42, 167, 201, 0.28), transparent 60%),
-    radial-gradient(45rem 32rem at 10% 110%, rgba(15, 76, 129, 0.16), transparent 65%),
-    linear-gradient(165deg, #f7f9fc 0%, #e7eef6 48%, #f6f3ee 100%);
+  color: var(--color-text-primary);
+  background: var(--gradient-landing);
   background-size: 200% 200%;
   animation: gradientShift 16s ease infinite;
 }
@@ -131,10 +128,10 @@
   width: 2.6rem;
   height: 2.6rem;
   flex-shrink: 0;
-  background: #fff;
-  border: 1px solid #d5e2ef;
-  border-radius: 0.85rem;
-  box-shadow: 0 8px 24px -12px rgba(16, 35, 63, 0.25);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -175,7 +172,7 @@
 }
 
 .titleAccent {
-  background: linear-gradient(90deg, #238636 0%, #3fb950 50%, #238636 100%);
+  background: var(--gradient-accent);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -212,12 +209,10 @@
   font-size: 1.1rem;
   font-weight: 700;
   color: #fff;
-  background: #0d1117;
+  background: var(--color-secondary);
   border: 0;
-  border-radius: 1rem;
-  box-shadow:
-    0 14px 30px -12px rgba(16, 35, 63, 0.45),
-    0 6px 14px -6px rgba(16, 35, 63, 0.2);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-button);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: rise 0.8s 0.15s ease both;
   overflow: hidden;
@@ -314,16 +309,16 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0.85rem 1.1rem;
-  background: #fff;
-  border: 1px solid #d5e2ef;
-  border-radius: 0.9rem;
-  box-shadow: 0 12px 28px -16px rgba(16, 35, 63, 0.28);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
   transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 .floor:hover {
-  border-color: #2da44e;
-  background: #f3f8fc;
+  border-color: var(--color-primary-hover);
+  background: var(--color-bg-hover);
   z-index: 1;
 }
 
@@ -370,15 +365,15 @@
   width: 2.3rem;
   height: 2.3rem;
   flex-shrink: 0;
-  color: #238636;
+  color: var(--color-primary);
   background: rgba(15, 76, 129, 0.1);
-  border-radius: 0.65rem;
+  border-radius: var(--border-radius-sm);
   transition: background 0.25s ease, color 0.25s ease;
 }
 
 .floor:hover .floorIcon {
   color: #fff;
-  background: #238636;
+  background: var(--color-primary);
 }
 
 .floorName {
@@ -405,9 +400,9 @@
 .feature {
   position: relative;
   padding: 1.5rem 1.5rem 1.4rem;
-  background: #fff;
-  border: 1px solid #e1e9f2;
-  border-radius: 1.2rem;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-2xl);
   backdrop-filter: blur(12px);
   overflow: hidden;
   transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -428,9 +423,9 @@
 
 .feature:hover {
   transform: translateY(-6px);
-  background: #f7fbfe;
+  background: var(--color-bg-secondary);
   border-color: #c5d7e8;
-  box-shadow: 0 20px 40px -22px rgba(16, 35, 63, 0.35);
+  box-shadow: var(--shadow-xl);
 }
 
 .featureHead {
@@ -447,17 +442,17 @@
   width: 2.8rem;
   height: 2.8rem;
   flex-shrink: 0;
-  color: #238636;
+  color: var(--color-primary);
   background: rgba(15, 76, 129, 0.08);
   border: 1px solid rgba(15, 76, 129, 0.16);
-  border-radius: 0.85rem;
+  border-radius: var(--border-radius-xl);
   transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .feature:hover .featureIcon {
   transform: scale(1.1) rotate(-4deg);
   color: #fff;
-  background: #238636;
+  background: var(--color-primary);
 }
 
 .feature h3 {
@@ -480,14 +475,14 @@
   padding: 1.2rem 1.5rem;
   text-align: center;
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--color-text-muted);
   border-top: 1px solid #e2e8f0;
 }
 
 /* ------------------------------- a11y focus ------------------------------ */
 .loginButton:focus-visible,
 .floor:focus-visible {
-  outline: 2px solid #2da44e;
+  outline: 2px solid var(--color-primary-hover);
   outline-offset: 3px;
 }
 
