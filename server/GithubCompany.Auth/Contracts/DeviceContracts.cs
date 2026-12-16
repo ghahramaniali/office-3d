@@ -1,0 +1,45 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace GithubCompany.Auth.Contracts;
+
+public sealed record DeviceTypeResponse(
+    Guid Id,
+    string Name,
+    string Description);
+
+public sealed record DeviceResponse(
+    Guid Id,
+    string Name,
+    Guid DeviceTypeId,
+    string DeviceTypeName,
+    bool IsOnline,
+    DateTime LastSeenAtUtc,
+    DateTime CreatedAtUtc,
+    string? Location,
+    string? MacAddress,
+    string? SerialNumber,
+    int? Brightness,
+    string? Color,
+    bool? IsOn,
+    double? Temperature,
+    int? Speed,
+    string? Mode,
+    bool? IsDoorOpen);
+
+public sealed class MeshDeviceRequest
+{
+    [Required]
+    [StringLength(100)]
+    public string MeshId { get; set; } = "";
+
+    [Required]
+    public Guid DeviceId { get; set; }
+}
+
+public sealed record MeshDeviceResponse(
+    Guid Id,
+    string MeshId,
+    Guid DeviceId,
+    string DeviceName,
+    DateTime CreatedAtUtc,
+    DateTime UpdatedAtUtc);

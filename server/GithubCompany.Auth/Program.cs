@@ -27,6 +27,7 @@ builder.Services.AddDbContext<AuthDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Auth")));
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<DeviceService>();
 builder.Services.AddControllers();
 
 builder.Services.Configure<ApiBehaviorOptions>(options =>
@@ -83,6 +84,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     var db = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
     await db.Database.EnsureCreatedAsync();
     await IdentitySeeder.SeedAsync(db, app.Configuration);
+    await DeviceSeeder.SeedAsync(db);
 }
 
 app.UseExceptionHandler(errorApp =>

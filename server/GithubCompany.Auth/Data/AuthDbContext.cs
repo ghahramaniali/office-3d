@@ -14,6 +14,12 @@ public sealed class AuthDbContext : DbContext
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
+    public DbSet<DeviceType> DeviceTypes => Set<DeviceType>();
+
+    public DbSet<Device> Devices => Set<Device>();
+
+    public DbSet<MeshDevice> MeshDevices => Set<MeshDevice>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AppUser>(entity =>
@@ -33,6 +39,38 @@ public sealed class AuthDbContext : DbContext
             entity.HasOne(token => token.User)
                 .WithMany(user => user.RefreshTokens)
                 .HasForeignKey(token => token.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<DeviceType>(entity =>
+        {
+            entity.HasIndex(type => type.Name).IsUnique();
+            entity.Property(type => type.Name).HasMaxLength(50);
+            entity.Property(type => type.Description).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<Device>(entity =>
+        {
+            entity.HasIndex(device => device.MacAddress).IsUnique();
+            entity.Property(device => device.Name).HasMaxLength(100);
+            entity.Property(device => device.Location).HasMaxLength(100);
+            entity.Property(device => device.MacAddress).HasMaxLength(17);
+            entity.Property(device => device.SerialNumber).HasMaxLength(50);
+            entity.Property(device => device.Color).HasMaxLength(20);
+            entity.Property(device => device.Mode).HasMaxLength(20);
+            entity.HasOne(device => device.DeviceType)
+                .WithMany(type => type.Devices)
+                .HasForeignKey(device => device.DeviceTypeId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<MeshDevice>(entity =>
+        {
+            entity.HasIndex(md => md.MeshId).IsUnique();
+            entity.Property(md => md.MeshId).HasMaxLength(100);
+            entity.HasOne(md => md.Device)
+                .WithMany()
+                .HasForeignKey(md => md.DeviceId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }
