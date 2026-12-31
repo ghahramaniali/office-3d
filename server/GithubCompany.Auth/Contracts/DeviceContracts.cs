@@ -42,6 +42,10 @@ public sealed class DeviceStateRequest
 public sealed class MeshDeviceRequest
 {
     [Required]
+    [StringLength(32)]
+    public string FloorSlug { get; set; } = "";
+
+    [Required]
     [StringLength(100)]
     public string MeshId { get; set; } = "";
 
@@ -51,6 +55,7 @@ public sealed class MeshDeviceRequest
 
 public sealed record MeshDeviceResponse(
     Guid Id,
+    string FloorSlug,
     string MeshId,
     Guid DeviceId,
     string DeviceName,

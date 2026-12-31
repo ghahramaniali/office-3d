@@ -17,7 +17,7 @@ export async function login(input: LoginInput): Promise<AuthSession> {
     token: session.accessToken,
     refreshToken: session.refreshToken,
     expiresIn: session.expiresIn,
-    role: session.user?.email ?? null,
+    role: session.user?.role ?? null,
   });
 
   return session;

@@ -12,6 +12,8 @@ public sealed class AuthDbContext : DbContext
 
     public DbSet<AppUser> Users => Set<AppUser>();
 
+    public DbSet<UserFloor> UserFloors => Set<UserFloor>();
+
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     public DbSet<DeviceType> DeviceTypes => Set<DeviceType>();
@@ -27,8 +29,20 @@ public sealed class AuthDbContext : DbContext
             entity.HasIndex(user => user.Email).IsUnique();
             entity.Property(user => user.Email).HasMaxLength(256);
             entity.Property(user => user.PasswordHash).HasMaxLength(512);
+            entity.Property(user => user.Name).HasMaxLength(100);
             entity.Property(user => user.FirstName).HasMaxLength(100);
             entity.Property(user => user.LastName).HasMaxLength(100);
+            entity.Property(user => user.Role).HasMaxLength(20);
+        });
+
+        modelBuilder.Entity<UserFloor>(entity =>
+        {
+            entity.HasKey(floor => new { floor.UserId, floor.FloorSlug });
+            entity.Property(floor => floor.FloorSlug).HasMaxLength(32);
+            entity.HasOne(floor => floor.User)
+                .WithMany(user => user.Floors)
+                .HasForeignKey(floor => floor.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<RefreshToken>(entity =>
@@ -66,8 +80,9 @@ public sealed class AuthDbContext : DbContext
 
         modelBuilder.Entity<MeshDevice>(entity =>
         {
-            entity.HasIndex(md => md.MeshId).IsUnique();
+            entity.HasIndex(md => new { md.FloorSlug, md.MeshId }).IsUnique();
             entity.HasIndex(md => md.DeviceId);
+            entity.Property(md => md.FloorSlug).HasMaxLength(32);
             entity.Property(md => md.MeshId).HasMaxLength(100);
             entity.HasOne(md => md.Device)
                 .WithMany()

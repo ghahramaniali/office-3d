@@ -27,6 +27,8 @@ builder.Services.AddDbContext<AuthDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Auth")));
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<AccessService>();
+builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DeviceService>();
 builder.Services.AddControllers();
 
@@ -60,6 +62,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = jwt.Issuer,
             ValidAudience = jwt.Audience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key)),
+            RoleClaimType = "role",
             ClockSkew = TimeSpan.FromSeconds(30),
         };
     });
@@ -83,8 +86,8 @@ await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
     await db.Database.EnsureCreatedAsync();
-    await db.Database.ExecuteSqlRawAsync(
-        "DROP INDEX IF EXISTS \"IX_MeshDevices_DeviceId_Unique\";");
+    await MeshDeviceSchema.EnsureAsync(db);
+    await UserSchema.EnsureAsync(db);
     await IdentitySeeder.SeedAsync(db, app.Configuration);
     await DeviceSeeder.SeedAsync(db);
 }

@@ -37,7 +37,9 @@
 
 /* --------------------------------- tokens -------------------------------- */
 :root {
-  --header-height: 80px;
+  --header-height: 64px;
+  --font-sans: "Kalameh", "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "Cascadia Mono", "Source Code Pro", ui-monospace, Consolas, monospace;
 }
 
 /* ---------------------------------- reset -------------------------------- */
@@ -56,12 +58,12 @@ body {
 }
 
 html {
-  font-family: "Kalameh", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body {
   color: var(--color-text-primary);
-  background: var(--color-bg-primary);
+  background: var(--color-bg-secondary);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -72,7 +74,8 @@ a {
 }
 
 button,
-input {
+input,
+select {
   font-family: inherit;
 }
 
@@ -83,6 +86,11 @@ canvas {
   max-width: 100%;
 }
 
+code,
+.mono {
+  font-family: var(--font-mono);
+}
+
 /* ------------------------------ model errors ----------------------------- */
 .model-error {
   width: 100%;
@@ -91,33 +99,33 @@ canvas {
   align-items: center;
   justify-content: center;
   padding: 32px 24px;
-  background: var(--color-bg-primary);
+  background: var(--color-viewport);
 }
 
 .model-error > div {
   max-width: 520px;
   text-align: center;
-  color: var(--color-text-secondary);
+  color: #f7f9fc;
 }
 
 .model-error h3 {
   margin: 0 0 12px;
   font-size: 1.25rem;
-  color: var(--color-secondary);
+  color: #fff;
 }
 
 .model-error p {
   margin: 0 0 12px;
   line-height: 1.8;
-  color: var(--color-text-muted);
+  color: rgba(247, 249, 252, 0.78);
 }
 
 .model-error code {
   display: inline-block;
   padding: 8px 12px;
   border-radius: var(--border-radius-md);
-  background: var(--color-bg-tertiary);
-  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f7f9fc;
   font-size: 0.9rem;
   direction: ltr;
 }
@@ -125,4 +133,9 @@ canvas {
 /* --------------------------------- misc ---------------------------------- */
 ::selection {
   background: rgba(42, 167, 201, 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

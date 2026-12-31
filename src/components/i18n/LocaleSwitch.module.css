@@ -1,53 +1,56 @@
 .switch {
   display: inline-flex;
   align-items: center;
-  width: 100%;
-  padding: 0.2rem;
-  border: 1px solid rgba(16, 35, 63, 0.14);
-  border-radius: var(--border-radius-full);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: var(--blur-md);
+  gap: 8px;
 }
 
 .option {
-  flex: 1;
-  padding: 0.35rem 0.7rem;
+  min-height: 32px;
+  padding: 6px 12px;
   border-radius: var(--border-radius-full);
-  color: #334155;
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
   text-align: center;
 }
 
-.option:hover {
-  color: var(--color-text-primary);
+.header .option {
+  color: #fff;
+  background: rgba(13, 17, 23, 0.2);
 }
 
-.active {
+.header .active {
+  color: var(--color-text-primary);
+  background: #fff;
+}
+
+.plain .option,
+.light .option {
+  color: var(--color-text-secondary);
+  background: #fff;
+  border: 1px solid var(--color-border-primary);
+}
+
+.plain .active,
+.light .active {
   color: #fff;
-  background: var(--color-text-primary);
+  background: var(--color-accent-navy);
+  border-color: var(--color-accent-navy);
+}
+
+.dark .option {
+  color: var(--color-text-secondary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+}
+
+.dark .active {
+  color: var(--color-on-primary-container);
+  background: var(--color-primary-container);
+  border-color: transparent;
 }
 
 .option:focus-visible {
-  outline: 2px solid var(--color-primary-hover);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-}
-
-.onDark {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.onDark .option {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.onDark .option:hover {
-  color: #fff;
-}
-
-.onDark .active {
-  color: var(--color-text-primary);
-  background: var(--color-bg-primary);
 }

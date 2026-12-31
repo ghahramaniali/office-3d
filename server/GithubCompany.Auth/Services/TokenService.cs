@@ -30,6 +30,7 @@ public sealed class TokenService
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new(JwtRegisteredClaimNames.GivenName, user.FirstName),
             new(JwtRegisteredClaimNames.FamilyName, user.LastName),
+            new("role", UserRoles.IsAdmin(user.Role) || user.IsMainAdmin ? UserRoles.Admin : UserRoles.User),
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));

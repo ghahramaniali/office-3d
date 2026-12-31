@@ -5,9 +5,10 @@ export const deviceKeys = {
   types: () => ["devices", "types"] as const,
   mesh: {
     all: ["devices", "mesh"] as const,
-    list: (params: Record<string, unknown> = {}) =>
+    list: (params: { floorSlug?: string } = {}) =>
       ["devices", "mesh", "list", params] as const,
     detail: (id: string) => ["devices", "mesh", id] as const,
-    byMeshId: (meshId: string) => ["devices", "mesh", "by-mesh", meshId] as const,
+    byMeshId: (floorSlug: string, meshId: string) =>
+      ["devices", "mesh", "by-mesh", floorSlug, meshId] as const,
   },
 };

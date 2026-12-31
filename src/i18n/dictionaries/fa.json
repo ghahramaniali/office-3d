@@ -9,6 +9,7 @@
     "login": "ورود | {name}",
     "floor": "{title} | {name}",
     "floorNotFound": "طبقه یافت نشد",
+    "users": "کاربران | {name}",
     "notFound": "صفحه یافت نشد"
   },
   "common": {
@@ -18,7 +19,8 @@
     "home": "صفحه اصلی",
     "loading": "در حال بارگذاری",
     "sections": "{count} بخش",
-    "copyright": "{name} — تمامی حقوق محفوظ است ©۲۰۲۶"
+    "copyright": "{name} — تمامی حقوق محفوظ است ©۲۰۲۶",
+    "footerLatin": "GitHub Company Internal Ops"
   },
   "locale": {
     "label": "زبان",
@@ -33,6 +35,9 @@
     "login": "ورود به صفحه مدیریت",
     "featuresLabel": "امکانات",
     "floors": ["همکف", "طبقه اول"],
+    "floorGroundHint": "پذیرش و اتاق جلسات",
+    "floorFirstHint": "فضای کار و مهندسی",
+    "heroAlt": "نمای معماری ساختمان دو طبقه شرکت گیتهاب",
     "features": [
       {
         "title": "نمای تعاملی سه‌بعدی",
@@ -54,9 +59,9 @@
     "titleAfter": "{name}",
     "lead": "برای دیدن طبقات دفتر، با حساب کارکنان وارد شوید.",
     "points": [
-      "نمای تعاملی همکف و طبقه اول",
-      "ورود کارکنان مجاز",
-      "راهنمای هر طبقه"
+      "نمایش طبقات همکف و اول متناسب با دسترسی حساب شما",
+      "کنترل مستقیم چراغ، فن، کولر و یخچال در نمای سه‌بعدی",
+      "حالت ویرایش و مدیریت کاربران ویژه مدیران سامانه"
     ],
     "heading": "ورود",
     "subheading": "ایمیل و رمز عبور خود را وارد کنید",
@@ -83,15 +88,18 @@
     "backHome": "بازگشت به صفحه اصلی",
     "logout": "خروج از حساب",
     "sidebarTitle": "طبقات دفتر",
-    "floors": "طبقات"
+    "floors": "طبقات",
+    "users": "کاربران"
   },
   "floors": {
     "ground": {
       "title": "همکف",
+      "kicker": "ورودی ساختمان",
       "viewerLabel": "همکف {name}"
     },
     "first": {
       "title": "طبقه اول",
+      "kicker": "طبقه بالایی",
       "viewerLabel": "طبقه اول {name}"
     }
   },
@@ -105,8 +113,23 @@
     "management": "اتاق مدیریت",
     "break": "اتاق استراحت"
   },
+  "sectionLatin": {
+    "reception": "Reception",
+    "lobby": "Lobby",
+    "meeting": "Meeting room",
+    "waiting": "Guest waiting",
+    "workspace": "Open workspace",
+    "engineering": "Engineering",
+    "management": "Management",
+    "break": "Break room"
+  },
   "building": {
-    "kicker": "بخش‌های این طبقه"
+    "title": "طبقات دفتر",
+    "lead": "برای مشاهده بخش‌ها روی طبقه بروید و برای ورود به نمای سه‌بعدی کلیک کنید.",
+    "kicker": "بخش‌های این طبقه",
+    "enter": "ورود به نمای سه‌بعدی",
+    "noFloors": "برای این حساب طبقه‌ای تعیین نشده است.",
+    "noFloorsHelp": "برای دریافت دسترسی به طبقات همکف یا اول، با مدیر سیستم تماس بگیرید."
   },
   "viewer": {
     "hint": "برای چرخش بکشید · با اسکرول زوم کنید",
@@ -122,7 +145,14 @@
     "offline": "آفلاین",
     "on": "روشن",
     "off": "خاموش",
-    "power": "وضعیت",
+    "power": "وضعیت دستگاه",
+    "location": "موقعیت",
+    "serial": "سریال",
+    "currentStatus": "وضعیت فعلی",
+    "targetTemp": "دمای هدف",
+    "fridgeTemp": "دمای یخچال",
+    "coolingMode": "حالت سرمایش",
+    "retry": "تلاش مجدد",
     "turnOn": "روشن کردن",
     "turnOff": "خاموش کردن",
     "lightStatus": "وضعیت چراغ",
@@ -135,8 +165,9 @@
     "unsupportedDevice": "برای این نوع دستگاه هنوز کنترلی تعریف نشده است.",
     "unassigned": "مش بدون دستگاه",
     "unassignedHelp": "این مش هنوز به دستگاهی وصل نشده است. برای اختصاص دستگاه به حالت ویرایش بروید.",
+    "unassignedUserHelp": "این مش هنوز به دستگاهی وصل نشده است.",
     "assignInEdit": "اختصاص در حالت ویرایش",
-    "linkedDevice": "دستگاه متصل",
+    "linkedDevice": "دستگاه متصل فعلی",
     "linkedSuffix": "(متصل)",
     "chooseDeviceType": "انتخاب نوع دستگاه",
     "selectDeviceType": "یک نوع دستگاه انتخاب کنید",
@@ -176,6 +207,47 @@
       "Vacation": "تعطیلات"
     }
   },
+  "users": {
+    "kicker": "دسترسی",
+    "title": "کاربران",
+    "lead": "حساب بسازید، نقش را مشخص کنید و طبقات مجاز هر نفر را انتخاب کنید.",
+    "add": "افزودن کاربر",
+    "addTitle": "افزودن کاربر",
+    "editTitle": "ویرایش کاربر",
+    "edit": "ویرایش",
+    "search": "جستجو با نام یا ایمیل",
+    "filterAll": "همه",
+    "statTotal": "حساب‌ها",
+    "statAdmins": "مدیران",
+    "statUsers": "کاربران",
+    "empty": "کاربری با این جستجو پیدا نشد.",
+    "cancel": "انصراف",
+    "allFloors": "همه طبقات",
+    "name": "نام",
+    "email": "ایمیل",
+    "password": "رمز عبور",
+    "passwordOptional": "رمز عبور (برای حفظ رمز فعلی خالی بگذارید)",
+    "role": "نقش کاربری",
+    "roleAdmin": "مدیر",
+    "roleUser": "کاربر",
+    "roleAdminHint": "همه طبقات",
+    "roleUserHint": "طبقات انتخابی",
+    "floors": "طبقات مجاز",
+    "actions": "عملیات",
+    "mainAdmin": "مدیر اصلی",
+    "mainAdminNote": "مدیر اصلی نقش مدیر و دسترسی همه طبقات را حفظ می‌کند.",
+    "save": "ذخیره",
+    "saving": "در حال ذخیره…",
+    "created": "کاربر ساخته شد",
+    "updated": "کاربر به‌روز شد",
+    "saveFailed": "ذخیره کاربر انجام نشد",
+    "nameRequired": "نام الزامی است",
+    "emailRequired": "ایمیل الزامی است",
+    "emailInvalid": "فرمت ایمیل صحیح نیست",
+    "passwordRequired": "رمز عبور الزامی است",
+    "passwordShort": "رمز عبور باید حداقل ۶ کاراکتر باشد",
+    "floorRequired": "حداقل یک طبقه را انتخاب کنید"
+  },
   "auth": {
     "invalidCredentials": "ایمیل یا رمز عبور اشتباه است",
     "timeout": "زمان درخواست ورود به پایان رسید. دوباره تلاش کنید.",
@@ -184,6 +256,7 @@
     "notCompleted": "ورود انجام نشد"
   },
   "notFound": {
+    "code": "۴۰۴",
     "title": "صفحه یافت نشد",
     "body": "این صفحه بخشی از دفتر نیست.",
     "home": "بازگشت به آغاز"

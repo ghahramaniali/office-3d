@@ -1,21 +1,20 @@
 .panel {
   position: absolute;
-  top: calc(var(--header-height) + 16px);
-  inset-inline-end: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid var(--color-border-primary);
-  border-radius: var(--border-radius-xl);
-  box-shadow: var(--shadow-lg);
-  padding: 16px;
-  min-width: 340px;
-  max-width: 400px;
-  overflow: visible;
-  scrollbar-width: none;
+  top: 24px;
+  inset-inline-start: 24px;
   z-index: 20;
-}
-
-.panel::-webkit-scrollbar {
-  display: none;
+  width: min(380px, calc(100% - 48px));
+  max-height: calc(100% - 48px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-2xl);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(8px);
 }
 
 .header {
@@ -23,105 +22,64 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 12px;
 }
 
 .kicker {
   margin: 0 0 4px;
+  color: var(--color-secondary);
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-accent-blue-dark);
 }
 
 .header h3 {
   margin: 0;
-  font-size: 16px;
+  font-family: var(--font-mono);
+  font-size: 22px;
   font-weight: 700;
+  line-height: 32px;
 }
 
 .closeButton {
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   color: var(--color-text-muted);
-  padding: 0;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-}
-
-.closeButton:hover {
-  background: var(--color-bg-tertiary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--border-radius-sm);
+  font-size: 22px;
+  cursor: pointer;
 }
 
 .linkedInfo {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 12px;
-  padding: 10px 12px;
+  padding: 8px;
   background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
   border-radius: var(--border-radius-md);
 }
 
 .label {
-  font-size: 12px;
   color: var(--color-text-muted);
+  font-size: 12px;
   font-weight: 600;
 }
 
 .deviceName {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .deviceDetails {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 13px;
   color: var(--color-text-muted);
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-}
-
-.button {
-  flex: 1;
-  padding: 10px 16px;
-  border: none;
-  border-radius: var(--border-radius-md);
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.button:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-}
-
-.button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.button.danger {
-  background: #fef2f2;
-  color: #dc2626;
-}
-
-.button.danger:hover:not(:disabled) {
-  background: #fee2e2;
+  font-size: 13px;
 }
 
 .editForm {
@@ -136,20 +94,56 @@
   gap: 6px;
 }
 
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.button {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--border-radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.danger {
+  color: var(--color-on-error-container);
+  background: var(--color-error-bg);
+  border: 1px solid rgba(180, 35, 24, 0.2);
+}
+
+.button.danger:hover:not(:disabled) {
+  color: #fff;
+  background: var(--color-error);
+}
+
 .help {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
   color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 20px;
 }
 
 @media (max-width: 768px) {
   .panel {
     inset-inline: 12px;
     top: auto;
-    bottom: 80px;
-    max-width: none;
-    overflow: visible;
-    scrollbar-width: none;
+    bottom: 56px;
+    width: auto;
   }
 }

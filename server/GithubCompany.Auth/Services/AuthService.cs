@@ -23,6 +23,7 @@ public sealed class AuthService
     {
         var normalized = email.Trim().ToLowerInvariant();
         var user = await _db.Users
+            .Include(entry => entry.Floors)
             .SingleOrDefaultAsync(entry => entry.Email == normalized, cancellationToken);
 
         if (user is null || !PasswordHasher.Verify(password, user.PasswordHash))
@@ -40,6 +41,7 @@ public sealed class AuthService
         var hash = TokenService.Hash(refreshToken);
         var stored = await _db.RefreshTokens
             .Include(token => token.User)
+            .ThenInclude(user => user.Floors)
             .SingleOrDefaultAsync(token => token.TokenHash == hash, cancellationToken);
 
         if (stored is null)
@@ -92,12 +94,13 @@ public sealed class AuthService
         await _db.SaveChangesAsync(cancellationToken);
     }
 
-    public Task<UserResponse?> GetUserAsync(Guid userId, CancellationToken cancellationToken)
+    public async Task<UserResponse?> GetUserAsync(Guid userId, CancellationToken cancellationToken)
     {
-        return _db.Users
-            .Where(user => user.Id == userId)
-            .Select(user => new UserResponse(user.Id, user.Email, user.FirstName, user.LastName))
-            .SingleOrDefaultAsync(cancellationToken);
+        var user = await _db.Users
+            .Include(entry => entry.Floors)
+            .SingleOrDefaultAsync(entry => entry.Id == userId, cancellationToken);
+
+        return user is null ? null : UserMapper.ToResponse(user);
     }
 
     private async Task<AuthResponse> IssueSessionAsync(AppUser user, CancellationToken cancellationToken)
@@ -114,7 +117,7 @@ public sealed class AuthService
             _tokens.CreateAccessToken(user),
             refreshToken,
             _tokens.AccessTokenSeconds,
-            new UserResponse(user.Id, user.Email, user.FirstName, user.LastName));
+            UserMapper.ToResponse(user));
     }
 
     private async Task RevokeActiveAsync(Guid userId, CancellationToken cancellationToken)

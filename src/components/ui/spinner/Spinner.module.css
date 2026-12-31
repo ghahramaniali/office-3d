@@ -18,6 +18,11 @@
   position: absolute;
   inset: 0;
   z-index: 6;
+  background: rgba(13, 17, 23, 0.85);
+}
+
+.container .label {
+  color: #f7f9fc;
 }
 
 .spinner {

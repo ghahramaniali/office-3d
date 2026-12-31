@@ -4,6 +4,9 @@ export class ApiRoutes {
   static readonly me = "api/auth/me";
   static readonly logout = "api/auth/logout";
 
+  static readonly users = "api/users";
+  static readonly userById = "api/users/{id}";
+
   static readonly devices = "api/devices";
   static readonly deviceById = "api/devices/{id}";
   static readonly deviceTypes = "api/devices/types";

@@ -159,6 +159,7 @@ public sealed class DeviceService
             .Where(meshDevice => meshDevice.Id == id)
             .Select(meshDevice => new MeshDeviceResponse(
                 meshDevice.Id,
+                meshDevice.FloorSlug,
                 meshDevice.MeshId,
                 meshDevice.DeviceId,
                 meshDevice.Device.Name,
@@ -168,14 +169,16 @@ public sealed class DeviceService
     }
 
     public async Task<MeshDeviceResponse?> GetMeshDeviceByMeshIdAsync(
+        string floorSlug,
         string meshId,
         CancellationToken cancellationToken)
     {
         return await _db.MeshDevices
             .Include(meshDevice => meshDevice.Device)
-            .Where(meshDevice => meshDevice.MeshId == meshId)
+            .Where(meshDevice => meshDevice.FloorSlug == floorSlug && meshDevice.MeshId == meshId)
             .Select(meshDevice => new MeshDeviceResponse(
                 meshDevice.Id,
+                meshDevice.FloorSlug,
                 meshDevice.MeshId,
                 meshDevice.DeviceId,
                 meshDevice.Device.Name,
@@ -184,13 +187,31 @@ public sealed class DeviceService
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<List<MeshDeviceResponse>> GetAllMeshDevicesAsync(CancellationToken cancellationToken)
+    public async Task<List<MeshDeviceResponse>> GetAllMeshDevicesAsync(
+        string? floorSlug,
+        IReadOnlyCollection<string>? allowedFloors,
+        CancellationToken cancellationToken)
     {
-        return await _db.MeshDevices
+        var query = _db.MeshDevices
             .Include(meshDevice => meshDevice.Device)
-            .OrderBy(meshDevice => meshDevice.MeshId)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(floorSlug))
+        {
+            query = query.Where(meshDevice => meshDevice.FloorSlug == floorSlug);
+        }
+        else if (allowedFloors is not null)
+        {
+            var floors = allowedFloors.ToList();
+            query = query.Where(meshDevice => floors.Contains(meshDevice.FloorSlug));
+        }
+
+        return await query
+            .OrderBy(meshDevice => meshDevice.FloorSlug)
+            .ThenBy(meshDevice => meshDevice.MeshId)
             .Select(meshDevice => new MeshDeviceResponse(
                 meshDevice.Id,
+                meshDevice.FloorSlug,
                 meshDevice.MeshId,
                 meshDevice.DeviceId,
                 meshDevice.Device.Name,
@@ -203,6 +224,11 @@ public sealed class DeviceService
         MeshDeviceRequest request,
         CancellationToken cancellationToken)
     {
+        if (!FloorSlugs.TryNormalize(request.FloorSlug, out var floorSlug))
+        {
+            return (null, AuthText.InvalidFloor);
+        }
+
         var meshId = request.MeshId.Trim();
         if (string.IsNullOrWhiteSpace(meshId))
         {
@@ -215,7 +241,9 @@ public sealed class DeviceService
             return (null, AuthText.DeviceNotFound);
         }
 
-        var meshTaken = await _db.MeshDevices.AnyAsync(meshDevice => meshDevice.MeshId == meshId, cancellationToken);
+        var meshTaken = await _db.MeshDevices.AnyAsync(
+            meshDevice => meshDevice.FloorSlug == floorSlug && meshDevice.MeshId == meshId,
+            cancellationToken);
         if (meshTaken)
         {
             return (null, AuthText.MeshAlreadyAssigned);
@@ -224,6 +252,7 @@ public sealed class DeviceService
         var meshDevice = new MeshDevice
         {
             Id = Guid.NewGuid(),
+            FloorSlug = floorSlug,
             MeshId = meshId,
             DeviceId = request.DeviceId,
             CreatedAtUtc = DateTime.UtcNow,
@@ -247,6 +276,11 @@ public sealed class DeviceService
             return (null, AuthText.MeshDeviceNotFound);
         }
 
+        if (!FloorSlugs.TryNormalize(request.FloorSlug, out var floorSlug))
+        {
+            return (null, AuthText.InvalidFloor);
+        }
+
         var meshId = request.MeshId.Trim();
         if (string.IsNullOrWhiteSpace(meshId))
         {
@@ -260,13 +294,14 @@ public sealed class DeviceService
         }
 
         var meshTaken = await _db.MeshDevices.AnyAsync(
-            item => item.MeshId == meshId && item.Id != id,
+            item => item.FloorSlug == floorSlug && item.MeshId == meshId && item.Id != id,
             cancellationToken);
         if (meshTaken)
         {
             return (null, AuthText.MeshAlreadyAssigned);
         }
 
+        meshDevice.FloorSlug = floorSlug;
         meshDevice.MeshId = meshId;
         meshDevice.DeviceId = request.DeviceId;
         meshDevice.UpdatedAtUtc = DateTime.UtcNow;

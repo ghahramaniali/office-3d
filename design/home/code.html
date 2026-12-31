@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>انتخاب طبقه — شرکت گیتهاب</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#238636',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#2DA44E',
+        'primary-light': '#3FB950',
+        'primary-container': '#E9F4E3',
+        'on-primary-container': '#00390E',
+        'accent-teal': '#2AA7C9',
+        'on-accent-teal': '#001F28',
+        'secondary': '#00677F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDF5FF',
+        'on-secondary-container': '#003543',
+        'navy': '#10233F',
+        'on-navy': '#FFFFFF',
+        'navy-deep': '#0D1117',
+        'on-navy-deep': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D1117',
+        'surface-page': '#F7F9FC',
+        'on-surface-page': '#0D1117',
+        'surface-container': '#F1F5F9',
+        'on-surface-container': '#24364D',
+        'text-secondary': '#24364D',
+        'text-muted': '#475569',
+        'outline': '#D5E2EF',
+        'outline-strong': '#9AACCF',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690001',
+        'success': '#238636',
+        'on-success': '#FFFFFF',
+        'success-container': '#E9F4E3',
+        'on-success-container': '#00390E',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'viewport-bg': '#0D1117',
+        'on-viewport': '#F7F9FC',
+        'petal-purple': '#5B2C8B',
+        'petal-cyan': '#2AA7C9',
+        'petal-green': '#3CB44A',
+        'petal-gold': '#F0B429',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'latin-label': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface-page font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Authenticated App Header -->
+  <header class="w-full bg-gradient-to-l from-primary to-secondary text-on-primary shadow-[0_4px_16px_rgba(16,35,63,0.10)] sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="document.getElementById(&#39;app-drawer&#39;).showModal()" aria-label="باز کردن منوی ناوبری" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-navy-deep/15 hover:bg-navy-deep/25 text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <a href="../home-floor-stack/HomeFloorStack.html" class="flex items-center gap-gutter-sm">
+          <svg width="36" height="25" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M26 36C14 33 6 23 8 11C18 12 26 21 29 34Z" fill="#5B2C8B" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M30 35C22 25 20 12 26 4C34 10 36 22 33 35Z" fill="#2AA7C9" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M34 35C31 22 34 10 42 5C47 14 44 26 36 35Z" fill="#3CB44A" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M37 36C41 23 49 14 58 13C58 25 49 34 37 36Z" fill="#F0B429" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">شرکت گیتهاب</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-3 py-1 rounded-full bg-navy-deep/20 text-on-primary font-label text-label-md">مدیر سیستم</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Top Context & Role Variant Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">طبقات دفتر</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-muted">برای مشاهده بخش‌ها روی طبقه بروید و برای ورود به نمای سه‌بعدی کلیک کنید.</p>
+      </div>
+
+      <div class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-surface border border-outline shadow-sm" role="group" aria-label="پیش‌نمایش دسترسی کاربر">
+        <button id="view-admin" type="button" onclick="setRoleView(&#39;admin&#39;)" class="px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">مدیر (هر دو طبقه)</button>
+        <button id="view-staff" type="button" onclick="setRoleView(&#39;staff&#39;)" class="px-gutter-md py-1.5 rounded-full text-text-secondary hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">کاربر عادی (فقط همکف)</button>
+        <button id="view-empty" type="button" onclick="setRoleView(&#39;empty&#39;)" class="px-gutter-md py-1.5 rounded-full text-text-secondary hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">بدون طبقه</button>
+      </div>
+    </div>
+
+    <!-- Building Stack + Side Spaces Panel -->
+    <section id="stack-section" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <!-- Vertical Building Stack -->
+      <div class="lg:col-span-7 flex flex-col items-center gap-gutter-md">
+        <!-- First Floor Card (Top) -->
+        <a id="card-first-floor" href="../first-floor-edit/FirstFloorEdit.html" onmouseenter="selectFloor(&#39;first&#39;)" onfocus="selectFloor(&#39;first&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group w-full max-w-[600px] bg-surface rounded-xl border-2 border-outline overflow-hidden shadow-[0_12px_32px_rgba(16,35,63,0.08)] hover:border-primary hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-surface-enter">
+          <div class="relative h-52 overflow-hidden">
+            <img src="images/image_1.png" alt="نمای بیرونی طبقه اول با پنجره‌های شیشه‌ای" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/20 to-transparent"></div>
+            <div class="absolute bottom-4 right-5 left-5 flex items-end justify-between">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-navy-deep/80">طبقه بالایی</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-navy-deep">طبقه اول</h2>
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-md">
+                <span>۴ بخش</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Ground Floor Card (Bottom) -->
+        <a id="card-ground-floor" href="../ground-floor-viewer/GroundFloorViewer.html" onmouseenter="selectFloor(&#39;ground&#39;)" onfocus="selectFloor(&#39;ground&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group w-full max-w-[600px] bg-surface rounded-xl border-2 border-primary overflow-hidden shadow-[0_16px_36px_rgba(16,35,63,0.12)] hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-surface-enter">
+          <div class="relative h-56 overflow-hidden">
+            <img src="images/image_2.png" alt="نمای ورودی سنگی و شیشه‌ای طبقه همکف" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/20 to-transparent"></div>
+            <div class="absolute bottom-4 right-5 left-5 flex items-end justify-between">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-navy-deep/80">ورودی ساختمان</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-navy-deep">همکف</h2>
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">
+                <span>۴ بخش</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Side Spaces Panel -->
+      <aside class="lg:col-span-5 bg-surface rounded-xl border border-outline p-gutter-xl shadow-[0_12px_32px_rgba(16,35,63,0.06)] flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">بخش‌های این طبقه</span>
+            <h2 id="panel-floor-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">همکف</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">۴ بخش</span>
+        </div>
+
+        <ol id="panel-spaces-list" class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface-page border border-outline">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">۱</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">پذیرش</span>
+            </div>
+            <span dir="ltr" class="font-label text-latin-label text-text-muted">Reception</span>
+          </li>
+          <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface-page border border-outline">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">۲</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">لابی</span>
+            </div>
+            <span dir="ltr" class="font-label text-latin-label text-text-muted">Lobby</span>
+          </li>
+          <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface-page border border-outline">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">۳</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">اتاق جلسات</span>
+            </div>
+            <span dir="ltr" class="font-label text-latin-label text-text-muted">Meeting room</span>
+          </li>
+          <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface-page border border-outline">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">۴</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">انتظار مهمان</span>
+            </div>
+            <span dir="ltr" class="font-label text-latin-label text-text-muted">Guest waiting</span>
+          </li>
+        </ol>
+
+        <a id="panel-enter-link" href="../ground-floor-viewer/GroundFloorViewer.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">ورود به نمای سه‌بعدی</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_in_ar</span>
+        </a>
+      </aside>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-section" hidden class="bg-surface rounded-xl border border-outline p-section flex flex-col items-center justify-center text-center gap-gutter-md">
+      <div class="w-16 h-16 rounded-full bg-surface-container text-text-muted flex items-center justify-center">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">layers_clear</span>
+      </div>
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">برای این حساب طبقه‌ای تعیین نشده است.</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-text-muted max-w-md">برای دریافت دسترسی به طبقات همکف یا اول، با مدیر سیستم تماس بگیرید.</p>
+    </section>
+  </main>
+
+  <!-- Navigation Drawer -->
+  <dialog id="app-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-title" class="m-0 mr-0 ml-auto h-full max-h-none w-80 bg-surface text-on-surface border-l border-outline shadow-[0_24px_48px_rgba(13,17,23,0.18)] p-0 backdrop:bg-navy-deep/40">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline">
+      <h2 id="drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">طبقات دفتر</h2>
+      <button type="button" onclick="document.getElementById(&#39;app-drawer&#39;).close()" aria-label="بستن منو" class="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-surface-container text-text-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted px-2">طبقات</span>
+        <a href="../ground-floor-viewer/GroundFloorViewer.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md hover:bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">meeting_room</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">همکف</span>
+        </a>
+        <a href="../first-floor-edit/FirstFloorEdit.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md hover:bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">طبقه اول</span>
+        </a>
+      </div>
+      <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../home-floor-stack/HomeFloorStack.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">صفحه اصلی</span>
+        </a>
+        <a href="../users/Users.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md hover:bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">کاربران</span>
+        </a>
+        <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md hover:bg-error-container text-error">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">خروج از حساب</span>
+        </a>
+      </div>
+    </nav>
+  </dialog>
+
+  <script>
+    const floorData = {
+      ground: {
+        title: 'همکف',
+        href: '../ground-floor-viewer/GroundFloorViewer.html',
+        spaces: [
+          ['۱', 'پذیرش', 'Reception'],
+          ['۲', 'لابی', 'Lobby'],
+          ['۳', 'اتاق جلسات', 'Meeting room'],
+          ['۴', 'انتظار مهمان', 'Guest waiting']
+        ]
+      },
+      first: {
+        title: 'طبقه اول',
+        href: '../first-floor-edit/FirstFloorEdit.html',
+        spaces: [
+          ['۱', 'فضای کار باز', 'Open workspace'],
+          ['۲', 'تیم مهندسی', 'Engineering'],
+          ['۳', 'اتاق مدیریت', 'Management'],
+          ['۴', 'اتاق استراحت', 'Break room']
+        ]
+      }
+    };
+
+    function selectFloor(key) {
+      const data = floorData[key];
+      document.getElementById('panel-floor-title').textContent = data.title;
+      document.getElementById('panel-enter-link').href = data.href;
+      const list = document.getElementById('panel-spaces-list');
+      list.innerHTML = data.spaces.map(([num, fa, en]) => `
+        <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface-page border border-outline">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">${num}</span>
+            <span class="font-title text-title-md text-on-surface">${fa}</span>
+          </div>
+          <span dir="ltr" class="font-label text-latin-label text-text-muted">${en}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('card-ground-floor').classList.toggle('border-primary', key === 'ground');
+      document.getElementById('card-ground-floor').classList.toggle('border-outline', key !== 'ground');
+      document.getElementById('card-first-floor').classList.toggle('border-primary', key === 'first');
+      document.getElementById('card-first-floor').classList.toggle('border-outline', key !== 'first');
+    }
+
+    function setRoleView(role) {
+      const stack = document.getElementById('stack-section');
+      const empty = document.getElementById('empty-section');
+      const firstCard = document.getElementById('card-first-floor');
+      ['admin', 'staff', 'empty'].forEach(r => {
+        const b = document.getElementById('view-' + r);
+        b.className = r === role
+          ? 'px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+          : 'px-gutter-md py-1.5 rounded-full text-text-secondary hover:bg-surface-container font-label text-label-md transition-colors duration-state-change';
+      });
+      if (role === 'empty') {
+        stack.hidden = true;
+        empty.hidden = false;
+      } else {
+        stack.hidden = false;
+        empty.hidden = true;
+        firstCard.hidden = (role === 'staff');
+        if (role === 'staff') selectFloor('ground');
+      }
+    }
+  </script>
+
+
+</body></html>

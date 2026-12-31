@@ -1,6 +1,7 @@
 "use client";
 
 import { FAN_MODES, FRIDGE_MODES, deviceKind } from "@/features/devices/deviceKind";
+import { numberLocale } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Device } from "@/types/device";
 import styles from "./DeviceActionPanel.module.css";
@@ -22,40 +23,56 @@ export function DeviceActionPanel({
   onModeChange,
   onTemperatureChange,
 }: DeviceActionPanelProps) {
-  const { dictionary } = useI18n();
+  const { locale, dictionary } = useI18n();
   const copy = dictionary.viewer;
   const kind = deviceKind(device);
   const disabled = busy || !device.isOnline;
+  const formatTemp = (value: number) =>
+    `${value.toLocaleString(numberLocale(locale))}°C`;
 
   return (
     <div className={styles.panel}>
       <div className={styles.header}>
         <div>
           <p className={styles.kicker}>{copy.kinds[kind]}</p>
-          <h3>{device.name}</h3>
+          <h3 dir="ltr">{device.name}</h3>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className={styles.closeButton}
-          aria-label={dictionary.common.close}
-        >
-          ×
-        </button>
+        <div className={styles.headerEnd}>
+          <span className={device.isOnline ? styles.onlineBadge : styles.offlineBadge}>
+            {device.isOnline ? copy.online : copy.offline}
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className={styles.closeButton}
+            aria-label={dictionary.common.close}
+          >
+            ×
+          </button>
+        </div>
       </div>
 
-      <div className={styles.info}>
-        <span className={device.isOnline ? styles.online : styles.offline}>
-          {device.isOnline ? copy.online : copy.offline}
-        </span>
-        {device.location && <span>{device.location}</span>}
-        {device.serialNumber && <span dir="ltr">{device.serialNumber}</span>}
-      </div>
+      {(device.location || device.serialNumber) && (
+        <div className={styles.meta}>
+          {device.location && (
+            <div>
+              <span>{copy.location}</span>
+              <strong dir="ltr">{device.location}</strong>
+            </div>
+          )}
+          {device.serialNumber && (
+            <div>
+              <span>{copy.serial}</span>
+              <strong dir="ltr">{device.serialNumber}</strong>
+            </div>
+          )}
+        </div>
+      )}
 
       {kind === "light" && (
         <div className={styles.controls}>
           <div className={styles.statusRow}>
-            <span>{copy.lightStatus}</span>
+            <span>{copy.currentStatus}</span>
             <strong className={device.isOn ? styles.on : styles.off}>
               {device.isOn ? copy.on : copy.off}
             </strong>
@@ -64,7 +81,7 @@ export function DeviceActionPanel({
             type="button"
             onClick={onToggle}
             disabled={disabled}
-            className={`${styles.button} ${device.isOn ? styles.active : ""}`}
+            className={styles.primaryButton}
           >
             {device.isOn ? copy.turnOff : copy.turnOn}
           </button>
@@ -75,22 +92,19 @@ export function DeviceActionPanel({
         <div className={styles.controls}>
           <div className={styles.statusRow}>
             <span>{copy.power}</span>
-            <strong className={device.isOn ? styles.on : styles.off}>
+            <button
+              type="button"
+              onClick={onToggle}
+              disabled={disabled}
+              className={`${styles.powerButton} ${device.isOn ? styles.powerOn : ""}`}
+            >
               {device.isOn ? copy.on : copy.off}
-            </strong>
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onToggle}
-            disabled={disabled}
-            className={`${styles.button} ${device.isOn ? styles.active : ""}`}
-          >
-            {device.isOn ? copy.turnOff : copy.turnOn}
-          </button>
 
           <div className={styles.controlGroup}>
-            <label htmlFor="fan-mode">{copy.fanMode}</label>
-            <div className={styles.modeGrid}>
+            <span>{copy.fanMode}</span>
+            <div className={styles.modeGrid4}>
               {FAN_MODES.map((mode) => (
                 <button
                   key={mode}
@@ -106,11 +120,11 @@ export function DeviceActionPanel({
           </div>
 
           <div className={styles.controlGroup}>
-            <label htmlFor="fan-temp">
-              {copy.temperature}: {device.temperature ?? 22}°C
-            </label>
+            <div className={styles.tempHead}>
+              <span>{copy.targetTemp}</span>
+              <strong>{formatTemp(device.temperature ?? 22)}</strong>
+            </div>
             <input
-              id="fan-temp"
               type="range"
               min="16"
               max="30"
@@ -120,6 +134,10 @@ export function DeviceActionPanel({
               onChange={(event) => onTemperatureChange(Number(event.target.value))}
               className={styles.slider}
             />
+            <div className={styles.tempScale}>
+              <span>{formatTemp(16)}</span>
+              <span>{formatTemp(30)}</span>
+            </div>
           </div>
         </div>
       )}
@@ -132,7 +150,7 @@ export function DeviceActionPanel({
           </div>
 
           <div className={styles.controlGroup}>
-            <label htmlFor="fridge-mode">{copy.fridgeMode}</label>
+            <span>{copy.coolingMode}</span>
             <div className={styles.modeGrid}>
               {FRIDGE_MODES.map((mode) => (
                 <button
@@ -151,11 +169,11 @@ export function DeviceActionPanel({
           </div>
 
           <div className={styles.controlGroup}>
-            <label htmlFor="fridge-temp">
-              {copy.temperature}: {device.temperature ?? 4}°C
-            </label>
+            <div className={styles.tempHead}>
+              <span>{copy.fridgeTemp}</span>
+              <strong>{formatTemp(device.temperature ?? 4)}</strong>
+            </div>
             <input
-              id="fridge-temp"
               type="range"
               min="1"
               max="8"
@@ -165,6 +183,10 @@ export function DeviceActionPanel({
               onChange={(event) => onTemperatureChange(Number(event.target.value))}
               className={styles.slider}
             />
+            <div className={styles.tempScale}>
+              <span>{formatTemp(1)}</span>
+              <span>{formatTemp(8)}</span>
+            </div>
           </div>
         </div>
       )}

@@ -4,6 +4,8 @@ public sealed class MeshDevice
 {
     public Guid Id { get; set; }
 
+    public string FloorSlug { get; set; } = "";
+
     public string MeshId { get; set; } = "";
 
     public Guid DeviceId { get; set; }

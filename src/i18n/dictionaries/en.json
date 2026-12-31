@@ -9,6 +9,7 @@
     "login": "Sign in | {name}",
     "floor": "{title} | {name}",
     "floorNotFound": "Floor not found",
+    "users": "Users | {name}",
     "notFound": "Page not found"
   },
   "common": {
@@ -18,7 +19,8 @@
     "home": "Home",
     "loading": "Loading",
     "sections": "{count} spaces",
-    "copyright": "{name} — All rights reserved ©2026"
+    "copyright": "{name} — All rights reserved ©2026",
+    "footerLatin": "GitHub Company Internal Ops"
   },
   "locale": {
     "label": "Language",
@@ -33,6 +35,9 @@
     "login": "Sign in to the office",
     "featuresLabel": "Features",
     "floors": ["Ground floor", "First floor"],
+    "floorGroundHint": "Reception and meeting rooms",
+    "floorFirstHint": "Workspace and engineering",
+    "heroAlt": "Architectural view of the two-floor GitHub Company building",
     "features": [
       {
         "title": "Interactive 3D view",
@@ -54,9 +59,9 @@
     "titleAfter": "view of {name}",
     "lead": "Sign in with your staff account to see the office floors.",
     "points": [
-      "Interactive view of the ground floor and first floor",
-      "Sign-in for authorized staff",
-      "A guide for each floor"
+      "See the ground floor and first floor based on your account access",
+      "Control lights, fans, AC, and the fridge directly in the 3D view",
+      "Edit mode and user management for system admins"
     ],
     "heading": "Sign in",
     "subheading": "Enter your email and password",
@@ -83,15 +88,18 @@
     "backHome": "Back to home",
     "logout": "Sign out",
     "sidebarTitle": "Office floors",
-    "floors": "Floors"
+    "floors": "Floors",
+    "users": "Users"
   },
   "floors": {
     "ground": {
       "title": "Ground floor",
+      "kicker": "Building entrance",
       "viewerLabel": "Ground floor of {name}"
     },
     "first": {
       "title": "First floor",
+      "kicker": "Upper floor",
       "viewerLabel": "First floor of {name}"
     }
   },
@@ -105,8 +113,23 @@
     "management": "Management",
     "break": "Break room"
   },
+  "sectionLatin": {
+    "reception": "Reception",
+    "lobby": "Lobby",
+    "meeting": "Meeting room",
+    "waiting": "Guest waiting",
+    "workspace": "Open workspace",
+    "engineering": "Engineering",
+    "management": "Management",
+    "break": "Break room"
+  },
   "building": {
-    "kicker": "Spaces on this floor"
+    "title": "Office floors",
+    "lead": "Hover a floor to see its spaces, then open the 3D view.",
+    "kicker": "Spaces on this floor",
+    "enter": "Open 3D view",
+    "noFloors": "No floors are assigned to this account.",
+    "noFloorsHelp": "Ask a system admin for access to the ground floor or first floor."
   },
   "viewer": {
     "hint": "Drag to rotate · Scroll to zoom",
@@ -122,7 +145,14 @@
     "offline": "Offline",
     "on": "On",
     "off": "Off",
-    "power": "Power",
+    "power": "Device status",
+    "location": "Location",
+    "serial": "Serial",
+    "currentStatus": "Current status",
+    "targetTemp": "Target temperature",
+    "fridgeTemp": "Fridge temperature",
+    "coolingMode": "Cooling mode",
+    "retry": "Try again",
     "turnOn": "Turn on",
     "turnOff": "Turn off",
     "lightStatus": "Light status",
@@ -135,8 +165,9 @@
     "unsupportedDevice": "This device type has no controls yet.",
     "unassigned": "Unassigned mesh",
     "unassignedHelp": "This mesh is not linked to a device yet. Switch to edit mode to assign one.",
+    "unassignedUserHelp": "This mesh is not linked to a device yet.",
     "assignInEdit": "Assign in edit mode",
-    "linkedDevice": "Linked device",
+    "linkedDevice": "Currently linked device",
     "linkedSuffix": "(linked)",
     "chooseDeviceType": "Choose a device type",
     "selectDeviceType": "Select a device type",
@@ -176,6 +207,47 @@
       "Vacation": "Vacation"
     }
   },
+  "users": {
+    "kicker": "Access",
+    "title": "Users",
+    "lead": "Create accounts, set a role, and choose which floors each person can open.",
+    "add": "Add user",
+    "addTitle": "Add user",
+    "editTitle": "Edit user",
+    "edit": "Edit",
+    "search": "Search by name or email",
+    "filterAll": "All",
+    "statTotal": "Accounts",
+    "statAdmins": "Admins",
+    "statUsers": "Users",
+    "empty": "No users match this search.",
+    "cancel": "Cancel",
+    "allFloors": "All floors",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordOptional": "Password (leave blank to keep)",
+    "role": "Role",
+    "roleAdmin": "Admin",
+    "roleUser": "User",
+    "roleAdminHint": "All floors",
+    "roleUserHint": "Selected floors",
+    "floors": "Allowed floors",
+    "actions": "Actions",
+    "mainAdmin": "Main admin",
+    "mainAdminNote": "The main admin keeps the admin role and every floor.",
+    "save": "Save",
+    "saving": "Saving…",
+    "created": "User created",
+    "updated": "User updated",
+    "saveFailed": "Could not save the user",
+    "nameRequired": "Name is required",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Password is required",
+    "passwordShort": "Password must be at least 6 characters",
+    "floorRequired": "Select at least one floor"
+  },
   "auth": {
     "invalidCredentials": "The email or password is incorrect",
     "timeout": "The sign-in request timed out. Try again.",
@@ -184,6 +256,7 @@
     "notCompleted": "Sign-in did not complete"
   },
   "notFound": {
+    "code": "404",
     "title": "Page not found",
     "body": "This page is not part of the office.",
     "home": "Back to the start"

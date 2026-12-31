@@ -1,0 +1,55 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--color-bg-secondary);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  color: var(--color-primary);
+  background: #fff;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-md);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.copy h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  line-height: 38px;
+}
+
+.copy p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 32px;
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home:hover {
+  background: var(--color-primary-hover);
+}

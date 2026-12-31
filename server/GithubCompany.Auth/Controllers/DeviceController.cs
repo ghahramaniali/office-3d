@@ -1,4 +1,5 @@
 using GithubCompany.Auth.Contracts;
+using GithubCompany.Auth.Data.Entities;
 using GithubCompany.Auth.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,10 +12,12 @@ namespace GithubCompany.Auth.Controllers;
 public sealed class DeviceController : ControllerBase
 {
     private readonly DeviceService _deviceService;
+    private readonly AccessService _access;
 
-    public DeviceController(DeviceService deviceService)
+    public DeviceController(DeviceService deviceService, AccessService access)
     {
         _deviceService = deviceService;
+        _access = access;
     }
 
     [HttpGet("types")]
@@ -30,17 +33,58 @@ public sealed class DeviceController : ControllerBase
     }
 
     [HttpGet("mesh")]
-    public async Task<ActionResult<List<MeshDeviceResponse>>> GetAllMeshDevices(CancellationToken cancellationToken)
+    public async Task<ActionResult<List<MeshDeviceResponse>>> GetAllMeshDevices(
+        [FromQuery] string? floorSlug,
+        CancellationToken cancellationToken)
     {
-        return Ok(await _deviceService.GetAllMeshDevicesAsync(cancellationToken));
+        var user = await CurrentUserAsync(cancellationToken);
+        if (user is null)
+        {
+            return SessionInvalid();
+        }
+
+        if (!string.IsNullOrWhiteSpace(floorSlug) && !FloorSlugs.TryNormalize(floorSlug, out floorSlug))
+        {
+            return BadRequest(new { message = AuthText.For(Request, AuthText.InvalidFloor) });
+        }
+
+        if (!string.IsNullOrWhiteSpace(floorSlug) && !AccessService.CanAccessFloor(user, floorSlug))
+        {
+            return FloorForbidden();
+        }
+
+        return Ok(await _deviceService.GetAllMeshDevicesAsync(
+            floorSlug,
+            AccessService.AllowedFloors(user),
+            cancellationToken));
     }
 
     [HttpGet("mesh/by-mesh/{meshId}")]
     public async Task<ActionResult<MeshDeviceResponse>> GetMeshDeviceByMeshId(
         string meshId,
+        [FromQuery] string floorSlug,
         CancellationToken cancellationToken)
     {
-        var meshDevice = await _deviceService.GetMeshDeviceByMeshIdAsync(meshId, cancellationToken);
+        var user = await CurrentUserAsync(cancellationToken);
+        if (user is null)
+        {
+            return SessionInvalid();
+        }
+
+        if (!FloorSlugs.TryNormalize(floorSlug, out var normalizedFloor))
+        {
+            return BadRequest(new { message = AuthText.For(Request, AuthText.InvalidFloor) });
+        }
+
+        if (!AccessService.CanAccessFloor(user, normalizedFloor))
+        {
+            return FloorForbidden();
+        }
+
+        var meshDevice = await _deviceService.GetMeshDeviceByMeshIdAsync(
+            normalizedFloor,
+            meshId,
+            cancellationToken);
         if (meshDevice is null)
         {
             return NotFound(new { message = AuthText.For(Request, AuthText.MeshDeviceNotFound) });
@@ -52,10 +96,21 @@ public sealed class DeviceController : ControllerBase
     [HttpGet("mesh/{id:guid}")]
     public async Task<ActionResult<MeshDeviceResponse>> GetMeshDevice(Guid id, CancellationToken cancellationToken)
     {
+        var user = await CurrentUserAsync(cancellationToken);
+        if (user is null)
+        {
+            return SessionInvalid();
+        }
+
         var meshDevice = await _deviceService.GetMeshDeviceAsync(id, cancellationToken);
         if (meshDevice is null)
         {
             return NotFound(new { message = AuthText.For(Request, AuthText.MeshDeviceNotFound) });
+        }
+
+        if (!AccessService.CanAccessFloor(user, meshDevice.FloorSlug))
+        {
+            return FloorForbidden();
         }
 
         return Ok(meshDevice);
@@ -66,6 +121,12 @@ public sealed class DeviceController : ControllerBase
         MeshDeviceRequest request,
         CancellationToken cancellationToken)
     {
+        var admin = await RequireAdminAsync(cancellationToken);
+        if (admin.Result is not null)
+        {
+            return admin.Result;
+        }
+
         var (meshDevice, error) = await _deviceService.CreateMeshDeviceAsync(request, cancellationToken);
         if (error is not null)
         {
@@ -81,6 +142,12 @@ public sealed class DeviceController : ControllerBase
         MeshDeviceRequest request,
         CancellationToken cancellationToken)
     {
+        var admin = await RequireAdminAsync(cancellationToken);
+        if (admin.Result is not null)
+        {
+            return admin.Result;
+        }
+
         var (meshDevice, error) = await _deviceService.UpdateMeshDeviceAsync(id, request, cancellationToken);
         if (error is not null)
         {
@@ -93,6 +160,12 @@ public sealed class DeviceController : ControllerBase
     [HttpDelete("mesh/{id:guid}")]
     public async Task<IActionResult> DeleteMeshDevice(Guid id, CancellationToken cancellationToken)
     {
+        var admin = await RequireAdminAsync(cancellationToken);
+        if (admin.Result is not null)
+        {
+            return admin.Result;
+        }
+
         var deleted = await _deviceService.DeleteMeshDeviceAsync(id, cancellationToken);
         if (!deleted)
         {
@@ -120,6 +193,17 @@ public sealed class DeviceController : ControllerBase
         DeviceStateRequest request,
         CancellationToken cancellationToken)
     {
+        var user = await CurrentUserAsync(cancellationToken);
+        if (user is null)
+        {
+            return SessionInvalid();
+        }
+
+        if (!await _access.CanControlDeviceAsync(user, id, cancellationToken))
+        {
+            return FloorForbidden();
+        }
+
         var (device, error) = await _deviceService.UpdateDeviceStateAsync(id, request, cancellationToken);
         if (error == AuthText.DeviceNotFound)
         {
@@ -134,6 +218,49 @@ public sealed class DeviceController : ControllerBase
         return Ok(device);
     }
 
+    private async Task<AppUser?> CurrentUserAsync(CancellationToken cancellationToken)
+    {
+        var userId = AccessService.UserId(User);
+        if (userId is null)
+        {
+            return null;
+        }
+
+        return await _access.GetUserAsync(userId.Value, cancellationToken);
+    }
+
+    private async Task<(AppUser? User, ActionResult? Result)> RequireAdminAsync(CancellationToken cancellationToken)
+    {
+        var user = await CurrentUserAsync(cancellationToken);
+        if (user is null)
+        {
+            return (null, SessionInvalid());
+        }
+
+        if (!AccessService.IsAdmin(user))
+        {
+            return (null, StatusCode(StatusCodes.Status403Forbidden, new
+            {
+                message = AuthText.For(Request, AuthText.Forbidden),
+            }));
+        }
+
+        return (user, null);
+    }
+
+    private UnauthorizedObjectResult SessionInvalid()
+    {
+        return Unauthorized(new { message = AuthText.For(Request, AuthText.SessionInvalid) });
+    }
+
+    private ObjectResult FloorForbidden()
+    {
+        return StatusCode(StatusCodes.Status403Forbidden, new
+        {
+            message = AuthText.For(Request, AuthText.FloorForbidden),
+        });
+    }
+
     private ActionResult MapMeshError(string error)
     {
         var message = AuthText.For(Request, error);
@@ -141,6 +268,7 @@ public sealed class DeviceController : ControllerBase
         {
             AuthText.DeviceNotFound or AuthText.MeshDeviceNotFound => NotFound(new { message }),
             AuthText.MeshAlreadyAssigned => Conflict(new { message }),
+            AuthText.InvalidFloor => BadRequest(new { message }),
             _ => BadRequest(new { message }),
         };
     }

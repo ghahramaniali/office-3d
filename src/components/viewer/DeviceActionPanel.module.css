@@ -1,17 +1,21 @@
 .panel {
   position: absolute;
-  top: calc(var(--header-height) + 88px);
-  inset-inline-end: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid var(--color-border-primary);
-  border-radius: var(--border-radius-xl);
-  box-shadow: var(--shadow-lg);
-  padding: 20px;
-  min-width: 280px;
-  max-width: 340px;
-  max-height: calc(100dvh - var(--header-height) - 120px);
-  overflow: auto;
+  top: 24px;
+  inset-inline-start: 24px;
   z-index: 20;
+  width: min(360px, calc(100% - 48px));
+  max-height: calc(100% - 48px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-2xl);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(8px);
 }
 
 .header {
@@ -19,103 +23,151 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 16px;
+}
+
+.headerEnd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .kicker {
   margin: 0 0 4px;
+  color: var(--color-on-primary-container);
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-accent-blue-dark);
 }
 
 .header h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
-  color: var(--color-text-primary);
+  line-height: 32px;
 }
 
 .closeButton {
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   color: var(--color-text-muted);
-  padding: 0;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--border-radius-sm);
+  font-size: 22px;
+  cursor: pointer;
 }
 
 .closeButton:hover {
   background: var(--color-bg-tertiary);
 }
 
-.info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-  font-size: 13px;
+.onlineBadge,
+.offlineBadge {
+  padding: 4px 10px;
+  border-radius: var(--border-radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.onlineBadge {
+  color: var(--color-on-primary-container);
+  background: var(--color-success-container);
+}
+
+.offlineBadge {
+  color: var(--color-on-error-container);
+  background: var(--color-error-bg);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-md);
+}
+
+.meta span {
+  display: block;
   color: var(--color-text-muted);
-}
-
-.online,
-.on {
-  color: var(--color-primary);
+  font-size: 12px;
   font-weight: 600;
 }
 
-.offline,
-.off {
-  color: var(--color-error);
-  font-weight: 600;
+.meta strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .controls {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+.statusRow,
+.tempHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 12px;
 }
 
 .statusRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  color: var(--color-text-secondary);
-}
-
-.button {
-  padding: 10px 16px;
-  border: none;
-  border-radius: var(--border-radius-md);
+  padding: 8px 16px;
   background: var(--color-bg-tertiary);
-  color: var(--color-text-secondary);
+  border-radius: var(--border-radius-md);
   font-size: 14px;
   font-weight: 600;
+}
+
+.on {
+  color: var(--color-on-primary-container);
+}
+
+.off {
+  color: var(--color-text-muted);
+}
+
+.primaryButton,
+.powerButton,
+.modeButton {
+  border: 0;
   cursor: pointer;
+  font: inherit;
+  font-weight: 600;
 }
 
-.button:hover:not(:disabled) {
-  background: var(--color-bg-hover);
-}
-
-.button:disabled,
-.modeButton:disabled,
-.slider:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.button.active,
-.modeButton.active {
-  background: var(--color-primary);
+.primaryButton {
+  width: 100%;
+  min-height: 44px;
   color: #fff;
+  background: var(--color-primary);
+  border-radius: var(--border-radius-md);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.powerButton {
+  min-height: 32px;
+  padding: 6px 16px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--border-radius-md);
+  font-size: 12px;
+}
+
+.powerOn,
+.modeButton.active {
+  color: #fff;
+  background: var(--color-primary);
 }
 
 .controlGroup {
@@ -124,45 +176,73 @@
   gap: 8px;
 }
 
-.controlGroup label {
-  font-size: 13px;
+.controlGroup > span,
+.tempHead span {
   color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.modeGrid,
+.modeGrid4 {
+  display: grid;
+  gap: 6px;
 }
 
 .modeGrid {
-  display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+}
+
+.modeGrid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .modeButton {
-  padding: 8px 10px;
-  border: none;
-  border-radius: var(--border-radius-md);
-  background: var(--color-bg-tertiary);
+  min-height: 36px;
+  padding: 8px 6px;
   color: var(--color-text-secondary);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--border-radius-sm);
+  font-size: 12px;
 }
 
 .slider {
   width: 100%;
-  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.tempScale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .help {
-  margin: 0 0 12px;
+  margin: 0;
+  color: var(--color-text-secondary);
   font-size: 14px;
-  line-height: 1.7;
-  color: var(--color-text-muted);
+  line-height: 24px;
+}
+
+.primaryButton:disabled,
+.powerButton:disabled,
+.modeButton:disabled,
+.slider:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 @media (max-width: 768px) {
   .panel {
     inset-inline: 12px;
     top: auto;
-    bottom: 80px;
-    max-width: none;
+    bottom: 56px;
+    width: auto;
+  }
+
+  .modeGrid4 {
+    grid-template-columns: 1fr 1fr;
   }
 }

@@ -11,7 +11,7 @@ export const FLOORS: Floor[] = [
     path: "/floors/floor1",
     floorKey: "ground",
     modelPath: "/models/office.glb",
-    bgImage: "/images/building/1.png",
+    bgImage: "/images/building/ground.png",
     sectionKeys: ["reception", "lobby", "meeting", "waiting"],
   },
   {
@@ -19,7 +19,7 @@ export const FLOORS: Floor[] = [
     path: "/floors/floor2",
     floorKey: "first",
     modelPath: "/models/office2.glb",
-    bgImage: "/images/building/2.png",
+    bgImage: "/images/building/first.png",
     sectionKeys: ["workspace", "engineering", "management", "break"],
   },
 ];

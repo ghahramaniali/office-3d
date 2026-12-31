@@ -30,4 +30,5 @@ export type {
   DevicesQueryParams,
   MeshDevice,
   MeshDeviceRequest,
+  MeshDevicesQueryParams,
 } from "./devicesTypes";

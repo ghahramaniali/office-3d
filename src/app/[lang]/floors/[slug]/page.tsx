@@ -4,7 +4,9 @@ import { getFloorBySlug } from "@/features/floors/floors";
 import { localizeFloor } from "@/features/floors/localize";
 import { Header } from "@/components/layout/Header";
 import { FloorViewer } from "@/components/viewer/FloorViewer";
+import { ViewerModeProvider } from "@/components/viewer/ViewerModeContext";
 import { RequireAuth } from "@/components/auth/RequireAuth";
+import { RequireFloorAccess } from "@/components/auth/RequireFloorAccess";
 import { isLocale } from "@/i18n/config";
 import { formatMessage } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -42,8 +44,12 @@ export default async function FloorPage({ params }: FloorPageProps) {
 
   return (
     <RequireAuth>
-      <Header />
-      <FloorViewer floor={floor} />
+      <RequireFloorAccess floorSlug={floor.slug}>
+        <ViewerModeProvider>
+          <Header />
+          <FloorViewer floor={floor} />
+        </ViewerModeProvider>
+      </RequireFloorAccess>
     </RequireAuth>
   );
 }

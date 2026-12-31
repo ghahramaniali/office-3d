@@ -5,7 +5,11 @@ export interface LoginResult {
   user?: {
     id: string;
     email: string;
+    name?: string;
     firstName: string;
     lastName: string;
+    role?: string;
+    isMainAdmin?: boolean;
+    floorSlugs?: string[];
   };
 }

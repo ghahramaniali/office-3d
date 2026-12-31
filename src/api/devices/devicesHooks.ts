@@ -20,6 +20,7 @@ import type {
   DevicesQueryParams,
   MeshDevice,
   MeshDeviceRequest,
+  MeshDevicesQueryParams,
 } from "./devicesTypes";
 
 export function useGetDeviceTypes() {
@@ -50,10 +51,10 @@ export function useGetDeviceById(id?: string | null) {
   });
 }
 
-export function useGetMeshDevices(params: Record<string, unknown> = {}) {
+export function useGetMeshDevices(params: MeshDevicesQueryParams = {}) {
   return useQuery<MeshDevice[]>({
     queryKey: deviceKeys.mesh.list(params),
-    queryFn: getMeshDevices,
+    queryFn: () => getMeshDevices(params),
     staleTime: 0,
     gcTime: 0,
   });
@@ -91,10 +92,15 @@ export function useAssignMeshDevice() {
   >({
     queryKey: deviceKeys.all,
     mutationFn: async (input) => {
-      if (!input?.meshId || !input.deviceId) {
-        throw new Error("Mesh id and device id are required");
+      if (!input?.floorSlug || !input.meshId || !input.deviceId) {
+        throw new Error("Floor, mesh id, and device id are required");
       }
-      return assignMeshDevice(input.meshId, input.deviceId, input.existingId);
+      return assignMeshDevice(
+        input.floorSlug,
+        input.meshId,
+        input.deviceId,
+        input.existingId,
+      );
     },
   });
 }

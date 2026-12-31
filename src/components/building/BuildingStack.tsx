@@ -1,52 +1,90 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { BUILDING_STACK, FLOORS } from "@/features/floors/floors";
+import { BUILDING_STACK } from "@/features/floors/floors";
 import { localizeFloor } from "@/features/floors/localize";
+import { allowedFloors } from "@/features/users/access";
+import { useGetCurrentUser, useAuthStore } from "@/hooks/useAuth";
 import { formatMessage, numberLocale } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
 import { withLocale } from "@/i18n/paths";
 import styles from "./BuildingStack.module.css";
 
-const FLOOR_COUNT = FLOORS.length;
-
 export function BuildingStack() {
   const { locale, dictionary } = useI18n();
-  const [hovered, setHovered] = useState<string | null>(null);
+  const token = useAuthStore((state) => state.token);
+  const currentUser = useGetCurrentUser(Boolean(token));
+  const visibleFloors = allowedFloors(currentUser.data);
+  const stack = BUILDING_STACK.filter((floor) =>
+    visibleFloors.some((item) => item.slug === floor.slug),
+  );
+  const defaultSlug =
+    stack.find((floor) => floor.floorKey === "ground")?.slug ?? stack[0]?.slug ?? null;
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const activeSlug = selectedSlug ?? defaultSlug;
 
-  const selected = hovered
-    ? (BUILDING_STACK.find((floor) => floor.slug === hovered) ?? null)
-    : null;
+  const selected = useMemo(
+    () => stack.find((floor) => floor.slug === activeSlug) ?? null,
+    [activeSlug, stack],
+  );
+
+  if (currentUser.isLoading) {
+    return null;
+  }
+
+  if (stack.length === 0) {
+    return (
+      <main className={styles.layout}>
+        <section className={styles.empty}>
+          <h1>{dictionary.building.noFloors}</h1>
+          <p>{dictionary.building.noFloorsHelp}</p>
+        </section>
+      </main>
+    );
+  }
 
   return (
-    <main
-      className={styles.layout}
-      style={{ ["--floor-count" as string]: String(FLOOR_COUNT) }}
-    >
-      <div className={styles.stack}>
-        {BUILDING_STACK.map((floor) => (
-          <Link
-            key={floor.slug}
-            href={withLocale(locale, floor.path)}
-            className={`${styles.floor} ${
-              hovered === floor.slug ? styles.floorHovered : ""
-            }`}
-            aria-label={localizeFloor(floor, dictionary).title}
-            onMouseEnter={() => setHovered(floor.slug)}
-            onMouseLeave={() => setHovered(null)}
-            onFocus={() => setHovered(floor.slug)}
-            onBlur={() => setHovered(null)}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={floor.bgImage} alt={localizeFloor(floor, dictionary).title} />
-          </Link>
-        ))}
+    <main className={styles.layout}>
+      <div className={styles.intro}>
+        <h1>{dictionary.building.title}</h1>
+        <p>{dictionary.building.lead}</p>
       </div>
 
-      {selected && (
-        <FloorPanel floor={selected} />
-      )}
+      <section className={styles.content}>
+        <div className={styles.stack}>
+          {stack.map((floor) => {
+            const copy = localizeFloor(floor, dictionary);
+            const active = floor.slug === activeSlug;
+            return (
+              <Link
+                key={floor.slug}
+                href={withLocale(locale, floor.path)}
+                className={`${styles.floor} ${active ? styles.floorActive : ""}`}
+                aria-label={copy.title}
+                onMouseEnter={() => setSelectedSlug(floor.slug)}
+                onFocus={() => setSelectedSlug(floor.slug)}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={floor.bgImage} alt={copy.title} />
+                <div className={styles.floorMeta}>
+                  <div>
+                    <span>{copy.kicker}</span>
+                    <h2>{copy.title}</h2>
+                  </div>
+                  <span className={`${styles.count} ${active ? styles.countActive : ""}`}>
+                    {formatMessage(dictionary.common.sections, {
+                      count: copy.sections.length.toLocaleString(numberLocale(locale)),
+                    })}
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {selected && <FloorPanel floor={selected} />}
+      </section>
     </main>
   );
 }
@@ -60,46 +98,38 @@ function FloorPanel({
   const copy = localizeFloor(floor, dictionary);
 
   return (
-        <aside className={styles.panel}>
-          <div className={styles.panelHead}>
-            <span className={styles.panelIcon} aria-hidden="true">
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <div className={styles.panelHeadText}>
-              <p className={styles.panelKicker}>{dictionary.building.kicker}</p>
-              <h2>{copy.title}</h2>
+    <aside className={styles.panel}>
+      <div className={styles.panelHead}>
+        <div>
+          <p className={styles.panelKicker}>{dictionary.building.kicker}</p>
+          <h2>{copy.title}</h2>
+        </div>
+        <span className={styles.panelMeta}>
+          {formatMessage(dictionary.common.sections, {
+            count: copy.sections.length.toLocaleString(numberLocale(locale)),
+          })}
+        </span>
+      </div>
+
+      <ol className={styles.panelList}>
+        {copy.sections.map((section, index) => (
+          <li key={section.key} className={styles.sectionItem}>
+            <div>
+              <span className={styles.sectionIndex}>
+                {(index + 1).toLocaleString(numberLocale(locale))}
+              </span>
+              <span className={styles.sectionName}>{section.name}</span>
             </div>
-          </div>
+            <span className={styles.sectionLatin} dir="ltr">
+              {dictionary.sectionLatin[section.key]}
+            </span>
+          </li>
+        ))}
+      </ol>
 
-          <span className={styles.panelMeta}>
-            {formatMessage(dictionary.common.sections, {
-              count: copy.sections.length.toLocaleString(numberLocale(locale)),
-            })}
-          </span>
-
-          <ul className={styles.panelList}>
-            {copy.sections.map((section, index) => (
-              <li key={section.key} className={styles.sectionItem}>
-                <span className={styles.sectionIndex}>
-                  {(index + 1).toLocaleString(numberLocale(locale))}
-                </span>
-                <span className={styles.sectionName}>{section.name}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
+      <Link href={withLocale(locale, floor.path)} className={styles.enter}>
+        {dictionary.building.enter}
+      </Link>
+    </aside>
   );
 }

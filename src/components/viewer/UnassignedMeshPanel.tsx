@@ -5,12 +5,14 @@ import styles from "./DeviceActionPanel.module.css";
 
 interface UnassignedMeshPanelProps {
   meshId: string;
+  canAssign?: boolean;
   onClose: () => void;
   onSwitchToEdit: () => void;
 }
 
 export function UnassignedMeshPanel({
   meshId,
+  canAssign = true,
   onClose,
   onSwitchToEdit,
 }: UnassignedMeshPanelProps) {
@@ -33,10 +35,12 @@ export function UnassignedMeshPanel({
           ×
         </button>
       </div>
-      <p className={styles.help}>{copy.unassignedHelp}</p>
-      <button type="button" className={`${styles.button} ${styles.active}`} onClick={onSwitchToEdit}>
-        {copy.assignInEdit}
-      </button>
+      <p className={styles.help}>{canAssign ? copy.unassignedHelp : copy.unassignedUserHelp}</p>
+      {canAssign && (
+        <button type="button" className={styles.primaryButton} onClick={onSwitchToEdit}>
+          {copy.assignInEdit}
+        </button>
+      )}
     </div>
   );
 }

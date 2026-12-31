@@ -64,7 +64,7 @@ export async function refreshAccessToken(): Promise<string | null> {
         token: session.accessToken,
         refreshToken: session.refreshToken,
         expiresIn: session.expiresIn,
-        role: useAuthStore.getState().role,
+        role: session.user?.role ?? useAuthStore.getState().role,
       });
 
       return session.accessToken;

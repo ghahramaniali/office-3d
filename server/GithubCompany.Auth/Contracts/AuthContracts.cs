@@ -28,8 +28,12 @@ public sealed class LogoutRequest
 public sealed record UserResponse(
     Guid Id,
     string Email,
+    string Name,
     string FirstName,
-    string LastName);
+    string LastName,
+    string Role,
+    bool IsMainAdmin,
+    IReadOnlyList<string> FloorSlugs);
 
 public sealed record AuthResponse(
     string AccessToken,

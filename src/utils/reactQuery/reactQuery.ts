@@ -16,7 +16,7 @@ export function useFetch<T>(
   url: string,
   requestparams: requestParamsInterface = {},
   config?: Omit<UseQueryOptions<ApiResponse<T>, Error>, "queryKey" | "queryFn">,
-  callback?: (response: ApiResponse<T>) => ApiResponse<T> | T,
+  callback?: (response: ApiResponse<T>) => ApiResponse<T>,
 ) {
   return useQuery({
     queryKey: [url, requestparams],

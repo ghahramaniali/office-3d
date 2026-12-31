@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شرکت گیتهاب — نمای سه‌بعدی دفتر</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#238636',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#2DA44E',
+        'primary-light': '#3FB950',
+        'primary-container': '#E9F4E3',
+        'on-primary-container': '#00390E',
+        'accent-teal': '#2AA7C9',
+        'on-accent-teal': '#001F28',
+        'secondary': '#00677F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDF5FF',
+        'on-secondary-container': '#003543',
+        'navy': '#10233F',
+        'on-navy': '#FFFFFF',
+        'navy-deep': '#0D1117',
+        'on-navy-deep': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D1117',
+        'surface-page': '#F7F9FC',
+        'on-surface-page': '#0D1117',
+        'surface-container': '#F1F5F9',
+        'on-surface-container': '#24364D',
+        'text-secondary': '#24364D',
+        'text-muted': '#475569',
+        'outline': '#D5E2EF',
+        'outline-strong': '#9AACCF',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690001',
+        'success': '#238636',
+        'on-success': '#FFFFFF',
+        'success-container': '#E9F4E3',
+        'on-success-container': '#00390E',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'viewport-bg': '#0D1117',
+        'on-viewport': '#F7F9FC',
+        'petal-purple': '#5B2C8B',
+        'petal-cyan': '#2AA7C9',
+        'petal-green': '#3CB44A',
+        'petal-gold': '#F0B429',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'latin-label': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface-page font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="w-full bg-gradient-to-l from-primary to-secondary text-on-primary border-b border-outline/20">
+    <div class="max-w-[1440px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary rounded-md px-1 py-1">
+        <svg width="40" height="28" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+          <path d="M26 36C14 33 6 23 8 11C18 12 26 21 29 34Z" fill="#5B2C8B" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M30 35C22 25 20 12 26 4C34 10 36 22 33 35Z" fill="#2AA7C9" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M34 35C31 22 34 10 42 5C47 14 44 26 36 35Z" fill="#3CB44A" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M37 36C41 23 49 14 58 13C58 25 49 34 37 36Z" fill="#F0B429" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">شرکت گیتهاب</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm" role="group" aria-label="انتخاب زبان">
+        <button id="lang-fa" type="button" onclick="setLang(&#39;fa&#39;)" class="px-3 py-1.5 rounded-full bg-surface text-on-surface font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+          <span data-design-text-token="label-md">فارسی</span>
+        </button>
+        <button id="lang-en" type="button" onclick="setLang(&#39;en&#39;)" class="px-3 py-1.5 rounded-full bg-navy-deep/20 text-on-primary hover:bg-navy-deep/30 font-label text-latin-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+          <span data-design-text-token="latin-label">English</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-xl py-section flex flex-col gap-section">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <!-- Hero Text -->
+      <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+          نمای <span class="text-primary">سه‌بعدی</span> شرکت گیتهاب
+        </h1>
+        <p class="font-body text-body-lg text-text-secondary max-w-prose text-pretty">
+          دو طبقه دفتر را به‌صورت تعاملی ببینید؛ از پذیرش و اتاق جلسات تا فضای کار تیم. بچرخانید، زوم کنید و هر بخش را از نزدیک کاوش کنید. برای نمای کامل، وارد حساب کاربری خود شوید.
+        </p>
+        <div class="flex items-center gap-gutter-md pt-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../login/Login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-[0_8px_20px_rgba(35,134,54,0.22)]">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ورود به صفحه مدیریت</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-xl overflow-hidden border border-outline bg-surface shadow-[0_20px_48px_rgba(16,35,63,0.10)]">
+          <img src="images/image_1.png" alt="نمای معماری ساختمان دو طبقه شرکت گیتهاب" class="w-full h-[420px] object-cover">
+          <!-- Architectural floor markers -->
+          <div class="absolute top-6 right-6 bg-surface/95 backdrop-blur-md border border-outline rounded-md px-gutter-md py-gutter-sm shadow-[0_8px_24px_rgba(16,35,63,0.12)] flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-teal" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">طبقه اول</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">فضای کار و مهندسی</span>
+          </div>
+          <div class="absolute bottom-6 right-6 bg-surface/95 backdrop-blur-md border border-outline rounded-md px-gutter-md py-gutter-sm shadow-[0_8px_24px_rgba(16,35,63,0.12)] flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">همکف</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">پذیرش و اتاق جلسات</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Feature Cards -->
+    <section aria-label="ویژگی‌های سامانه" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface text-on-surface rounded-lg border border-outline p-gutter-lg shadow-[0_8px_24px_rgba(16,35,63,0.06)] flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">view_in_ar</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">نمای تعاملی سه‌بعدی</h2>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            طبقات دفتر را بچرخانید، زوم کنید و از نزدیک ببینید.
+          </p>
+        </div>
+      </article>
+
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface text-on-surface rounded-lg border border-outline p-gutter-lg shadow-[0_8px_24px_rgba(16,35,63,0.06)] flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">دسترسی امن</h2>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            نمای کامل فقط برای کارکنان مجاز باز می‌شود.
+          </p>
+        </div>
+      </article>
+
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface text-on-surface rounded-lg border border-outline p-gutter-lg shadow-[0_8px_24px_rgba(16,35,63,0.06)] flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">راهنمای طبقات</h2>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            با انتخاب هر طبقه، فضاهای کاری آن را ببینید.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-outline bg-surface py-gutter-lg">
+    <div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center justify-between text-text-muted">
+      <p data-design-text-token="body-md" class="font-body text-body-md">شرکت گیتهاب — تمامی حقوق محفوظ است ©۲۰۲۶</p>
+      <span data-design-text-token="latin-label" class="font-label text-latin-label text-text-muted" dir="ltr">GitHub Company Internal Ops</span>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      const faBtn = document.getElementById('lang-fa');
+      const enBtn = document.getElementById('lang-en');
+      if (lang === 'en') {
+        enBtn.className = 'px-3 py-1.5 rounded-full bg-surface text-on-surface font-label text-latin-label transition-colors duration-state-change';
+        faBtn.className = 'px-3 py-1.5 rounded-full bg-navy-deep/20 text-on-primary hover:bg-navy-deep/30 font-label text-label-md transition-colors duration-state-change';
+      } else {
+        faBtn.className = 'px-3 py-1.5 rounded-full bg-surface text-on-surface font-label text-label-md transition-colors duration-state-change';
+        enBtn.className = 'px-3 py-1.5 rounded-full bg-navy-deep/20 text-on-primary hover:bg-navy-deep/30 font-label text-latin-label transition-colors duration-state-change';
+      }
+    }
+  </script>
+
+
+</body></html>

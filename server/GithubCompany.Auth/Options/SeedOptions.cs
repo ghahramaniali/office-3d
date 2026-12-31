@@ -15,7 +15,15 @@ public sealed class SeedUserOptions
 
     public string Password { get; set; } = "";
 
+    public string Name { get; set; } = "";
+
     public string FirstName { get; set; } = "";
 
     public string LastName { get; set; } = "";
+
+    public string Role { get; set; } = "User";
+
+    public bool IsMainAdmin { get; set; }
+
+    public List<string> FloorSlugs { get; set; } = [];
 }

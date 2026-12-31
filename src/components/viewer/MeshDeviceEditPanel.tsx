@@ -15,20 +15,27 @@ import { SelectDropdown } from "./SelectDropdown";
 import styles from "./MeshDeviceEditPanel.module.css";
 
 interface MeshDeviceEditPanelProps {
+  floorSlug: string;
   meshId: string;
   onClose: () => void;
 }
 
-export function MeshDeviceEditPanel({ meshId, onClose }: MeshDeviceEditPanelProps) {
+export function MeshDeviceEditPanel({
+  floorSlug,
+  meshId,
+  onClose,
+}: MeshDeviceEditPanelProps) {
   const { dictionary } = useI18n();
   const copy = dictionary.viewer;
   const deviceTypes = useGetDeviceTypes().data ?? [];
   const devices = useGetDevices().data ?? [];
-  const meshDevices = useGetMeshDevices().data ?? [];
+  const meshDevices = useGetMeshDevices({ floorSlug }).data ?? [];
   const assignMeshDevice = useAssignMeshDevice();
   const deleteMeshDevice = useDeleteMeshDevice();
 
-  const linkedMesh = meshDevices.find((item) => item.meshId === meshId) ?? null;
+  const linkedMesh =
+    meshDevices.find((item) => item.floorSlug === floorSlug && item.meshId === meshId) ??
+    null;
   const linkedDevice = linkedMesh
     ? devices.find((device) => device.id === linkedMesh.deviceId) ?? null
     : null;
@@ -63,6 +70,7 @@ export function MeshDeviceEditPanel({ meshId, onClose }: MeshDeviceEditPanelProp
     try {
       await assignMeshDevice.mutateAsync({
         input: {
+          floorSlug,
           meshId,
           deviceId: selectedDeviceId,
           existingId: linkedMesh?.id,

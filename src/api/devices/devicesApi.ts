@@ -6,6 +6,7 @@ import type {
   DevicesQueryParams,
   MeshDevice,
   MeshDeviceRequest,
+  MeshDevicesQueryParams,
 } from "./devicesTypes";
 
 export async function getDeviceTypes(): Promise<DeviceType[]> {
@@ -39,9 +40,12 @@ export async function updateDevice(
   return unwrapData<Device>(response.data);
 }
 
-export async function getMeshDevices(): Promise<MeshDevice[]> {
+export async function getMeshDevices(
+  params: MeshDevicesQueryParams = {},
+): Promise<MeshDevice[]> {
   const response = await ApiUtility.get<MeshDevice[] | { data: MeshDevice[] }>(
     ApiRoutes.meshDevices,
+    { queryParams: params },
   );
   return unwrapList<MeshDevice>(response.data);
 }
@@ -53,10 +57,14 @@ export async function getMeshDeviceById(id: string): Promise<MeshDevice> {
   return unwrapData<MeshDevice>(response.data);
 }
 
-export async function getMeshDeviceByMeshId(meshId: string): Promise<MeshDevice | null> {
+export async function getMeshDeviceByMeshId(
+  meshId: string,
+  floorSlug: string,
+): Promise<MeshDevice | null> {
   try {
     const response = await ApiUtility.get<MeshDevice>(ApiRoutes.meshDeviceByMeshId, {
       routeParams: { meshId },
+      queryParams: { floorSlug },
       showError: false,
     });
     return unwrapData<MeshDevice>(response.data);
@@ -87,11 +95,12 @@ export async function deleteMeshDevice(id: string): Promise<void> {
 }
 
 export async function assignMeshDevice(
+  floorSlug: string,
   meshId: string,
   deviceId: string,
   existingId?: string | null,
 ): Promise<MeshDevice> {
-  const input = { meshId, deviceId };
+  const input = { floorSlug, meshId, deviceId };
   if (existingId) {
     return updateMeshDevice(existingId, input);
   }

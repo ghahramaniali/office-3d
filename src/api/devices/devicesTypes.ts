@@ -25,6 +25,7 @@ export interface Device {
 
 export interface MeshDevice {
   id: string;
+  floorSlug: string;
   meshId: string;
   deviceId: string;
   deviceName: string;
@@ -33,8 +34,13 @@ export interface MeshDevice {
 }
 
 export interface MeshDeviceRequest {
+  floorSlug: string;
   meshId: string;
   deviceId: string;
+}
+
+export interface MeshDevicesQueryParams {
+  floorSlug?: string;
 }
 
 export interface DeviceStateRequest {

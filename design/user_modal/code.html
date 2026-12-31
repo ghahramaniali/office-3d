@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>افزودن و ویرایش کاربر — شرکت گیتهاب</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#238636',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#2DA44E',
+        'primary-light': '#3FB950',
+        'primary-container': '#E9F4E3',
+        'on-primary-container': '#00390E',
+        'accent-teal': '#2AA7C9',
+        'on-accent-teal': '#001F28',
+        'secondary': '#00677F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDF5FF',
+        'on-secondary-container': '#003543',
+        'navy': '#10233F',
+        'on-navy': '#FFFFFF',
+        'navy-deep': '#0D1117',
+        'on-navy-deep': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D1117',
+        'surface-page': '#F7F9FC',
+        'on-surface-page': '#0D1117',
+        'surface-container': '#F1F5F9',
+        'on-surface-container': '#24364D',
+        'text-secondary': '#24364D',
+        'text-muted': '#475569',
+        'outline': '#D5E2EF',
+        'outline-strong': '#9AACCF',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690001',
+        'success': '#238636',
+        'on-success': '#FFFFFF',
+        'success-container': '#E9F4E3',
+        'on-success-container': '#00390E',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'viewport-bg': '#0D1117',
+        'on-viewport': '#F7F9FC',
+        'petal-purple': '#5B2C8B',
+        'petal-cyan': '#2AA7C9',
+        'petal-green': '#3CB44A',
+        'petal-gold': '#F0B429',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'latin-label': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-navy-deep/50 text-on-surface font-body min-h-[1024px] flex items-center justify-center p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Modal Card -->
+  <section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-[560px] bg-surface rounded-xl border border-outline shadow-[0_24px_56px_rgba(13,17,23,0.28)] overflow-hidden flex flex-col">
+    <header class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <h1 id="modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">افزودن کاربر</h1>
+        <div class="flex items-center gap-gutter-xs mt-1">
+          <button type="button" onclick="setModalMode(&#39;add&#39;)" class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md">حالت افزودن</button>
+          <button type="button" onclick="setModalMode(&#39;edit&#39;)" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-container font-label text-label-md">حالت ویرایش</button>
+          <button type="button" onclick="setModalMode(&#39;main-admin&#39;)" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-container font-label text-label-md">مدیر اصلی</button>
+        </div>
+      </div>
+      <a href="../users/Users.html" aria-label="بستن" class="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-surface-container text-text-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <form class="p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Name -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">نام</span>
+        <input id="u-name" type="text" value="سارا محمدی" placeholder="نام و نام خانوادگی" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-gutter-md text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <!-- Email LTR -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">ایمیل</span>
+        <input id="u-email" type="email" dir="ltr" value="sara@githubco.local" placeholder="user@githubco.local" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-gutter-md font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <!-- Password -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span id="pwd-label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">رمز عبور</span>
+        <div class="relative flex items-center">
+          <input id="u-pwd" type="password" dir="ltr" value="123456" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-gutter-md pl-11 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <button type="button" onclick="togglePwd()" aria-label="نمایش یا مخفی کردن رمز عبور" class="absolute left-1.5 w-9 h-9 rounded-sm flex items-center justify-center text-text-muted hover:bg-surface-container">
+            <span id="u-eye" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+      </label>
+
+      <!-- Role Cards -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">نقش کاربری</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="role-admin" onclick="selectRole(&#39;admin&#39;)" class="p-gutter-md rounded-lg border border-outline bg-surface text-right flex flex-col gap-1 hover:border-primary">
+            <span class="font-title text-title-md text-on-surface">مدیر</span>
+            <span class="font-label text-label-md text-text-muted">همه طبقات</span>
+          </button>
+          <button type="button" id="role-user" onclick="selectRole(&#39;user&#39;)" class="p-gutter-md rounded-lg border-2 border-primary bg-primary-container/30 text-right flex flex-col gap-1">
+            <span class="font-title text-title-md text-on-surface">کاربر</span>
+            <span class="font-label text-label-md text-text-muted">طبقات انتخابی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floor Checkboxes -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">طبقات مجاز</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-outline bg-surface-page cursor-pointer">
+            <input id="chk-ground" type="checkbox" checked class="rounded text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">همکف</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-outline bg-surface-page cursor-pointer">
+            <input id="chk-first" type="checkbox" class="rounded text-primary focus:ring-primary">
+            <span class="font-label text-label-lg text-on-surface">طبقه اول</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Main Admin Locked Note -->
+      <div id="main-admin-note" hidden class="p-gutter-sm rounded-md bg-secondary-container text-on-secondary-container flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">مدیر اصلی نقش مدیر و دسترسی همه طبقات را حفظ می‌کند.</span>
+      </div>
+
+      <!-- Validation Summary -->
+      <div id="val-msg" hidden role="alert" class="p-gutter-sm rounded-md bg-error-container text-on-error-container font-label text-label-md">
+        لطفاً نام، ایمیل معتبر، رمز عبور (حداقل ۶ کاراکتر) و حداقل یک طبقه را مشخص کنید.
+      </div>
+    </form>
+
+    <footer class="px-gutter-lg py-gutter-md border-t border-outline bg-surface-page flex items-center justify-end gap-gutter-sm">
+      <a href="../users/Users.html" class="inline-flex items-center justify-center min-h-11 px-gutter-lg rounded-md bg-surface text-on-surface border border-outline hover:bg-surface-container font-label text-label-lg">انصراف</a>
+      <button type="button" onclick="document.getElementById(&#39;val-msg&#39;).hidden = false" class="inline-flex items-center justify-center min-h-11 px-gutter-lg rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">ذخیره</button>
+    </footer>
+  </section>
+
+  <script>
+    function togglePwd() {
+      const i = document.getElementById('u-pwd');
+      const e = document.getElementById('u-eye');
+      i.type = i.type === 'password' ? 'text' : 'password';
+      e.textContent = i.type === 'password' ? 'visibility' : 'visibility_off';
+    }
+
+    function selectRole(role) {
+      const isAdmin = role === 'admin';
+      document.getElementById('role-admin').className = isAdmin
+        ? 'p-gutter-md rounded-lg border-2 border-primary bg-primary-container/30 text-right flex flex-col gap-1'
+        : 'p-gutter-md rounded-lg border border-outline bg-surface text-right flex flex-col gap-1 hover:border-primary';
+      document.getElementById('role-user').className = !isAdmin
+        ? 'p-gutter-md rounded-lg border-2 border-primary bg-primary-container/30 text-right flex flex-col gap-1'
+        : 'p-gutter-md rounded-lg border border-outline bg-surface text-right flex flex-col gap-1 hover:border-primary';
+      const g = document.getElementById('chk-ground');
+      const f = document.getElementById('chk-first');
+      if (isAdmin) {
+        g.checked = true; f.checked = true;
+        g.disabled = true; f.disabled = true;
+      } else {
+        g.disabled = false; f.disabled = false;
+      }
+    }
+
+    function setModalMode(mode) {
+      const note = document.getElementById('main-admin-note');
+      const title = document.getElementById('modal-title');
+      const pwdLabel = document.getElementById('pwd-label');
+      note.hidden = (mode !== 'main-admin');
+      if (mode === 'add') {
+        title.textContent = 'افزودن کاربر';
+        pwdLabel.textContent = 'رمز عبور';
+        selectRole('user');
+      } else if (mode === 'edit') {
+        title.textContent = 'ویرایش کاربر';
+        pwdLabel.textContent = 'رمز عبور (برای حفظ رمز فعلی خالی بگذارید)';
+        selectRole('user');
+      } else {
+        title.textContent = 'ویرایش کاربر';
+        pwdLabel.textContent = 'رمز عبور (برای حفظ رمز فعلی خالی بگذارید)';
+        document.getElementById('u-name').value = 'مدیر سیستم';
+        document.getElementById('u-email').value = 'admin@githubco.local';
+        selectRole('admin');
+      }
+    }
+  </script>
+
+
+</body></html>

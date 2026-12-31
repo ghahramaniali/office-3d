@@ -11,14 +11,18 @@ function rememberLocale(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 
-export function LocaleSwitch({ tone = "light" }: { tone?: "light" | "dark" }) {
+export function LocaleSwitch({
+  tone = "light",
+}: {
+  tone?: "light" | "dark" | "header" | "plain";
+}) {
   const pathname = usePathname();
   const { locale, dictionary } = useI18n();
   const rest = stripLocale(pathname);
 
   return (
     <nav
-      className={`${styles.switch} ${tone === "dark" ? styles.onDark : ""}`}
+      className={`${styles.switch} ${styles[tone]}`}
       aria-label={dictionary.locale.label}
     >
       {locales.map((item) => {
