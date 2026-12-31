@@ -14,9 +14,14 @@ import { UnassignedMeshPanel } from "./UnassignedMeshPanel";
 import type { Floor } from "@/types/floor";
 import { localizeFloor } from "@/features/floors/localize";
 import { useI18n } from "@/i18n/I18nProvider";
-import { apiErrorMessage } from "@/features/devices/deviceApi";
+import { apiErrorMessage } from "@/utils/api";
 import { deviceKind } from "@/features/devices/deviceKind";
-import { useDeviceStore } from "@/features/devices/deviceStore";
+import {
+  useGetDevices,
+  useGetMeshDevices,
+  useUpdateDevice,
+} from "@/hooks/useDevices";
+import type { DeviceStateRequest } from "@/api/devices/devicesTypes";
 import styles from "./FloorViewer.module.css";
 
 interface FloorViewerProps {
@@ -30,21 +35,15 @@ export function FloorViewer({ floor }: FloorViewerProps) {
   const [loadedPath, setLoadedPath] = useState<string | null>(null);
   const [clickedMesh, setClickedMesh] = useState<string | null>(null);
   const [mode, setMode] = useState<ViewMode>("action");
-  const [busy, setBusy] = useState(false);
 
-  const devices = useDeviceStore((state) => state.devices);
-  const meshDevices = useDeviceStore((state) => state.meshDevices);
-  const loadAll = useDeviceStore((state) => state.loadAll);
-  const getDeviceByMeshId = useDeviceStore((state) => state.getDeviceByMeshId);
-  const updateDevice = useDeviceStore((state) => state.updateDevice);
+  const devicesQuery = useGetDevices();
+  const meshDevicesQuery = useGetMeshDevices();
+  const updateDevice = useUpdateDevice();
 
-  const isLoading = loadedPath !== floor.modelPath;
-
-  useEffect(() => {
-    loadAll().catch(() => {
-      toast.error(viewerCopy.loadFailed);
-    });
-  }, [loadAll, viewerCopy.loadFailed]);
+  const devices = devicesQuery.data ?? [];
+  const meshDevices = meshDevicesQuery.data ?? [];
+  const isLoading =
+    loadedPath !== floor.modelPath || devicesQuery.isLoading || meshDevicesQuery.isLoading;
 
   const handleReady = useCallback(
     () => setLoadedPath(floor.modelPath),
@@ -57,7 +56,12 @@ export function FloorViewer({ floor }: FloorViewerProps) {
     setClickedMesh(null);
   }, []);
 
-  const linkedDevice = clickedMesh ? getDeviceByMeshId(clickedMesh) : null;
+  const linkedDevice = useMemo(() => {
+    if (!clickedMesh) return null;
+    const meshDevice = meshDevices.find((item) => item.meshId === clickedMesh);
+    if (!meshDevice) return null;
+    return devices.find((device) => device.id === meshDevice.deviceId) ?? null;
+  }, [clickedMesh, devices, meshDevices]);
 
   const meshStates = useMemo<MeshVisualState[]>(() => {
     return meshDevices.flatMap((meshDevice) => {
@@ -73,19 +77,25 @@ export function FloorViewer({ floor }: FloorViewerProps) {
     });
   }, [devices, meshDevices]);
 
-  const runDeviceUpdate = async (request: Parameters<typeof updateDevice>[1]) => {
+  const runDeviceUpdate = async (request: DeviceStateRequest) => {
     if (!linkedDevice) return;
-    setBusy(true);
     try {
-      await updateDevice(linkedDevice.id, request);
+      await updateDevice.mutateAsync({
+        input: request,
+        params: { routeParams: { id: linkedDevice.id } },
+      });
     } catch (error) {
       toast.error(apiErrorMessage(error, viewerCopy.updateFailed));
-    } finally {
-      setBusy(false);
     }
   };
 
   useGLTF.preload(floor.modelPath);
+
+  useEffect(() => {
+    if (devicesQuery.isError || meshDevicesQuery.isError) {
+      toast.error(viewerCopy.loadFailed);
+    }
+  }, [devicesQuery.isError, meshDevicesQuery.isError, viewerCopy.loadFailed]);
 
   return (
     <div className={styles.viewer}>
@@ -137,7 +147,7 @@ export function FloorViewer({ floor }: FloorViewerProps) {
       {mode === "action" && clickedMesh && linkedDevice && (
         <DeviceActionPanel
           device={linkedDevice}
-          busy={busy}
+          busy={updateDevice.isPending}
           onClose={handleClosePanel}
           onToggle={() => runDeviceUpdate({ isOn: !linkedDevice.isOn })}
           onModeChange={(nextMode) => runDeviceUpdate({ mode: nextMode })}

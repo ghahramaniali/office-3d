@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { LocaleSwitch } from "@/components/i18n/LocaleSwitch";
 import { toast } from "@/components/ui/toast";
-import { useAuth } from "@/features/auth/AuthProvider";
+import { loginErrorMessage } from "@/features/auth/utils";
+import { useLogin } from "@/hooks/useAuth";
 import { formatMessage } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
 import { withLocale } from "@/i18n/paths";
@@ -19,7 +20,7 @@ interface FormErrors {
 
 export function LoginForm() {
   const router = useRouter();
-  const { login } = useAuth();
+  const login = useLogin();
   const { locale, dictionary } = useI18n();
   const copy = dictionary.login;
   const name = dictionary.company.name;
@@ -63,17 +64,15 @@ export function LoginForm() {
 
     setIsLoading(true);
     try {
-      const result = await login(formData.email, formData.password);
-
-      if (result.success) {
-        toast.success(copy.success, { title: copy.successTitle });
-        router.replace(withLocale(locale, "/home"));
-      } else {
-        toast.error(result.error || copy.failure, { title: copy.failureTitle });
-      }
+      await login.mutateAsync({
+        input: { email: formData.email, password: formData.password },
+      });
+      toast.success(copy.success, { title: copy.successTitle });
+      router.replace(withLocale(locale, "/home"));
     } catch (error) {
-      const message = error instanceof Error ? error.message : copy.failure;
-      toast.error(message, { title: copy.failureTitle });
+      toast.error(loginErrorMessage(error, dictionary.auth), {
+        title: copy.failureTitle,
+      });
     } finally {
       setIsLoading(false);
     }

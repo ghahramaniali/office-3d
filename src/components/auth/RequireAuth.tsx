@@ -2,31 +2,29 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/features/auth/AuthProvider";
 import { Spinner } from "@/components/ui/spinner";
+import { useAuthHydration } from "@/hooks/useAuthHydration";
+import { useGetCurrentUser, useAuthStore } from "@/hooks/useAuth";
 import { useI18n } from "@/i18n/I18nProvider";
 import { withLocale } from "@/i18n/paths";
 
-/**
- * Client side route guard. Replaces `ProtectedRoute` from react-router:
- * renders a spinner while the auth store rehydrates, then redirects to
- * `/login` when there is no session, keeping the attempted URL in mind.
- */
 export function RequireAuth({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const { user, loading } = useAuth();
+  const hydrated = useAuthHydration();
+  const token = useAuthStore((state) => state.token);
   const { locale, dictionary } = useI18n();
+  const currentUser = useGetCurrentUser(hydrated && Boolean(token));
 
   useEffect(() => {
-    if (loading || user) return;
+    if (!hydrated || token) return;
     router.replace(withLocale(locale, "/login"));
-  }, [loading, user, router, locale]);
+  }, [hydrated, token, router, locale]);
 
-  if (loading) {
+  if (!hydrated || (token && currentUser.isLoading)) {
     return <Spinner label={dictionary.common.loading} />;
   }
 
-  if (!user) {
+  if (!token) {
     return null;
   }
 

@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 import { toast } from "@/components/ui/toast";
-import { apiErrorMessage } from "@/features/devices/deviceApi";
-import { useDeviceStore } from "@/features/devices/deviceStore";
+import { apiErrorMessage } from "@/utils/api";
+import {
+  useAssignMeshDevice,
+  useDeleteMeshDevice,
+  useGetDevices,
+  useGetDeviceTypes,
+  useGetMeshDevices,
+} from "@/hooks/useDevices";
 import { useI18n } from "@/i18n/I18nProvider";
 import { SelectDropdown } from "./SelectDropdown";
 import styles from "./MeshDeviceEditPanel.module.css";
@@ -16,23 +22,20 @@ interface MeshDeviceEditPanelProps {
 export function MeshDeviceEditPanel({ meshId, onClose }: MeshDeviceEditPanelProps) {
   const { dictionary } = useI18n();
   const copy = dictionary.viewer;
-  const {
-    deviceTypes,
-    devices,
-    meshDevices,
-    getDeviceByMeshId,
-    getMeshDeviceByMeshId,
-    assignMeshDevice,
-    unassignMeshDevice,
-  } = useDeviceStore();
+  const deviceTypes = useGetDeviceTypes().data ?? [];
+  const devices = useGetDevices().data ?? [];
+  const meshDevices = useGetMeshDevices().data ?? [];
+  const assignMeshDevice = useAssignMeshDevice();
+  const deleteMeshDevice = useDeleteMeshDevice();
 
-  const linkedDevice = getDeviceByMeshId(meshId);
-  const linkedMesh = getMeshDeviceByMeshId(meshId);
+  const linkedMesh = meshDevices.find((item) => item.meshId === meshId) ?? null;
+  const linkedDevice = linkedMesh
+    ? devices.find((device) => device.id === linkedMesh.deviceId) ?? null
+    : null;
   const linkedDeviceIds = new Set(meshDevices.map((item) => item.deviceId));
 
   const [draftTypeId, setDraftTypeId] = useState<string | null>(null);
   const [draftDeviceId, setDraftDeviceId] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
 
   const selectedTypeId = draftTypeId ?? linkedDevice?.deviceType.id ?? "";
   const selectedDeviceId =
@@ -42,6 +45,8 @@ export function MeshDeviceEditPanel({ meshId, onClose }: MeshDeviceEditPanelProp
   const availableDevices = selectedTypeId
     ? devices.filter((device) => device.deviceType.id === selectedTypeId)
     : [];
+
+  const isSaving = assignMeshDevice.isPending || deleteMeshDevice.isPending;
 
   const typeLabel = (typeName: string) => {
     const labels = copy.deviceTypes as Record<string, string>;
@@ -55,29 +60,32 @@ export function MeshDeviceEditPanel({ meshId, onClose }: MeshDeviceEditPanelProp
 
   const handleSave = async () => {
     if (!selectedDeviceId) return;
-    setIsSaving(true);
     try {
-      await assignMeshDevice(meshId, selectedDeviceId);
+      await assignMeshDevice.mutateAsync({
+        input: {
+          meshId,
+          deviceId: selectedDeviceId,
+          existingId: linkedMesh?.id,
+        },
+      });
       toast.success(copy.assignmentSaved);
     } catch (error) {
       toast.error(apiErrorMessage(error, copy.assignmentFailed));
-    } finally {
-      setIsSaving(false);
     }
   };
 
   const handleUnlink = async () => {
     if (!linkedMesh) return;
-    setIsSaving(true);
     try {
-      await unassignMeshDevice(meshId);
+      await deleteMeshDevice.mutateAsync({
+        input: { id: linkedMesh.id },
+        params: { routeParams: { id: linkedMesh.id } },
+      });
       setDraftTypeId("");
       setDraftDeviceId("");
       toast.success(copy.assignmentRemoved);
     } catch (error) {
       toast.error(apiErrorMessage(error, copy.assignmentFailed));
-    } finally {
-      setIsSaving(false);
     }
   };
 

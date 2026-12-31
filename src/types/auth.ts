@@ -1,17 +1,4 @@
-export interface AuthUser {
-  id: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-}
-
-export interface AuthSession {
-  accessToken: string;
-  refreshToken: string;
-  /** Access token lifetime in seconds */
-  expiresIn: number;
-  user: AuthUser;
-}
+export type { AuthSession, AuthUser, LoginInput } from "@/api/auth/authTypes";
 
 export interface LoginResponse {
   success: boolean;

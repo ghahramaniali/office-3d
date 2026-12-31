@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToastProvider } from "@/components/ui/toast";
-import { AuthProvider } from "@/features/auth/AuthProvider";
 import { isLocale, localeDirection, locales } from "@/i18n/config";
 import { formatMessage } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { I18nProvider } from "@/i18n/I18nProvider";
+import { AppProviders } from "../providers";
 import "../globals.css";
 
 interface LocaleLayoutProps {
@@ -49,9 +49,9 @@ export default async function LocaleLayout({
     <html lang={lang} dir={localeDirection(lang)}>
       <body>
         <I18nProvider locale={lang} dictionary={dictionary}>
-          <AuthProvider>
+          <AppProviders>
             <ToastProvider>{children}</ToastProvider>
-          </AuthProvider>
+          </AppProviders>
         </I18nProvider>
       </body>
     </html>

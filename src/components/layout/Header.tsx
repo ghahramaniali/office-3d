@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
@@ -9,27 +8,33 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { stripLocale, withLocale } from "@/i18n/paths";
 import { FLOORS } from "@/features/floors/floors";
 import { localizeFloor } from "@/features/floors/localize";
-import { useAuth } from "@/features/auth/AuthProvider";
+import { useGetCurrentUser, useLogout, useAuthStore } from "@/hooks/useAuth";
+import { useAppStore } from "@/store/app";
 import styles from "./Header.module.css";
 
 export function Header() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const { user, logout } = useAuth();
+  const token = useAuthStore((state) => state.token);
+  const sidebarDesktopMode = useAppStore((state) => state.sidebarDesktopMode);
+  const setSidebarDesktopMode = useAppStore((state) => state.setSidebarDesktopMode);
+  const currentUser = useGetCurrentUser(Boolean(token));
+  const logout = useLogout();
   const { locale, dictionary } = useI18n();
   const path = stripLocale(pathname);
+  const user = currentUser.data;
+  const isSidebarOpen = sidebarDesktopMode === "open";
 
   const isHome = path === "/home";
   const isLogin = path === "/login";
 
   const handleLogout = async () => {
-    await logout();
+    await logout.mutateAsync({});
     router.replace(withLocale(locale, "/"));
   };
 
   const handleFloorNavigation = (floorPath: string) => {
-    setIsSidebarOpen(false);
+    setSidebarDesktopMode("closed");
     router.push(withLocale(locale, floorPath));
   };
 
@@ -43,7 +48,7 @@ export function Header() {
             <button
               type="button"
               className={styles.menuButton}
-              onClick={() => setIsSidebarOpen(true)}
+              onClick={() => setSidebarDesktopMode("open")}
               aria-label={dictionary.header.menu}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -91,14 +96,14 @@ export function Header() {
         <>
           <div
             className={styles.overlay}
-            onClick={() => setIsSidebarOpen(false)}
+            onClick={() => setSidebarDesktopMode("closed")}
           />
           <aside className={styles.sidebar}>
             <div className={styles.sidebarHeader}>
               <button
                 type="button"
                 className={styles.closeButton}
-                onClick={() => setIsSidebarOpen(false)}
+                onClick={() => setSidebarDesktopMode("closed")}
                 aria-label={dictionary.common.close}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -150,7 +155,7 @@ export function Header() {
                 <Link
                   href={withLocale(locale, "/home")}
                   className={styles.actionItem}
-                  onClick={() => setIsSidebarOpen(false)}
+                  onClick={() => setSidebarDesktopMode("closed")}
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path
