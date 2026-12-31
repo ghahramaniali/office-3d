@@ -1,110 +1,176 @@
 "use client";
 
-import { Device } from "@/types/device";
+import { FAN_MODES, FRIDGE_MODES, deviceKind } from "@/features/devices/deviceKind";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Device } from "@/types/device";
 import styles from "./DeviceActionPanel.module.css";
 
 interface DeviceActionPanelProps {
   device: Device;
+  busy?: boolean;
   onClose: () => void;
   onToggle: () => void;
-  onSpeedChange?: (speed: number) => void;
-  onTemperatureChange?: (temp: number) => void;
+  onModeChange: (mode: string) => void;
+  onTemperatureChange: (temp: number) => void;
 }
 
 export function DeviceActionPanel({
   device,
+  busy = false,
   onClose,
   onToggle,
-  onSpeedChange,
+  onModeChange,
   onTemperatureChange,
 }: DeviceActionPanelProps) {
-  const deviceType = device.deviceType.name;
+  const { dictionary } = useI18n();
+  const copy = dictionary.viewer;
+  const kind = deviceKind(device);
+  const disabled = busy || !device.isOnline;
 
   return (
     <div className={styles.panel}>
       <div className={styles.header}>
-        <h3>{device.name}</h3>
-        <button onClick={onClose} className={styles.closeButton}>×</button>
+        <div>
+          <p className={styles.kicker}>{copy.kinds[kind]}</p>
+          <h3>{device.name}</h3>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className={styles.closeButton}
+          aria-label={dictionary.common.close}
+        >
+          ×
+        </button>
       </div>
 
       <div className={styles.info}>
         <span className={device.isOnline ? styles.online : styles.offline}>
-          {device.isOnline ? "Online" : "Offline"}
+          {device.isOnline ? copy.online : copy.offline}
         </span>
-        <span>{device.location}</span>
+        {device.location && <span>{device.location}</span>}
+        {device.serialNumber && <span dir="ltr">{device.serialNumber}</span>}
       </div>
 
-      {deviceType === "Light" && (
+      {kind === "light" && (
         <div className={styles.controls}>
+          <div className={styles.statusRow}>
+            <span>{copy.lightStatus}</span>
+            <strong className={device.isOn ? styles.on : styles.off}>
+              {device.isOn ? copy.on : copy.off}
+            </strong>
+          </div>
           <button
+            type="button"
             onClick={onToggle}
+            disabled={disabled}
             className={`${styles.button} ${device.isOn ? styles.active : ""}`}
           >
-            {device.isOn ? "Turn Off" : "Turn On"}
+            {device.isOn ? copy.turnOff : copy.turnOn}
           </button>
         </div>
       )}
 
-      {deviceType === "Conditioner" && (
+      {kind === "fan" && (
         <div className={styles.controls}>
+          <div className={styles.statusRow}>
+            <span>{copy.power}</span>
+            <strong className={device.isOn ? styles.on : styles.off}>
+              {device.isOn ? copy.on : copy.off}
+            </strong>
+          </div>
           <button
+            type="button"
             onClick={onToggle}
+            disabled={disabled}
             className={`${styles.button} ${device.isOn ? styles.active : ""}`}
           >
-            {device.isOn ? "Turn Off" : "Turn On"}
+            {device.isOn ? copy.turnOff : copy.turnOn}
           </button>
 
-          {device.isOn && (
-            <>
-              <div className={styles.controlGroup}>
-                <label>Speed: {device.speed}</label>
-                <input
-                  type="range"
-                  min="1"
-                  max="5"
-                  value={device.speed || 1}
-                  onChange={(e) => onSpeedChange?.(parseInt(e.target.value))}
-                  className={styles.slider}
-                />
-              </div>
-
-              <div className={styles.controlGroup}>
-                <label>Temperature: {device.temperature}°C</label>
-                <input
-                  type="range"
-                  min="16"
-                  max="30"
-                  value={device.temperature || 22}
-                  onChange={(e) => onTemperatureChange?.(parseFloat(e.target.value))}
-                  className={styles.slider}
-                />
-              </div>
-
-              <div className={styles.controlGroup}>
-                <label>Mode: {device.mode}</label>
-                <select
-                  value={device.mode || "Cool"}
-                  onChange={(e) => console.log("Mode change:", e.target.value)}
-                  className={styles.select}
+          <div className={styles.controlGroup}>
+            <label htmlFor="fan-mode">{copy.fanMode}</label>
+            <div className={styles.modeGrid}>
+              {FAN_MODES.map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  disabled={disabled || !device.isOn}
+                  className={`${styles.modeButton} ${device.mode === mode ? styles.active : ""}`}
+                  onClick={() => onModeChange(mode)}
                 >
-                  <option value="Cool">Cool</option>
-                  <option value="Heat">Heat</option>
-                  <option value="Fan">Fan</option>
-                  <option value="Auto">Auto</option>
-                </select>
-              </div>
-            </>
-          )}
-        </div>
-      )}
+                  {copy.fanModes[mode]}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      {deviceType === "Fridge" && (
-        <div className={styles.controls}>
-          <div className={styles.info}>
-            <span>Temperature: {device.temperature}°C</span>
-            <span>Door: {device.isDoorOpen ? "Open" : "Closed"}</span>
+          <div className={styles.controlGroup}>
+            <label htmlFor="fan-temp">
+              {copy.temperature}: {device.temperature ?? 22}°C
+            </label>
+            <input
+              id="fan-temp"
+              type="range"
+              min="16"
+              max="30"
+              step="1"
+              disabled={disabled || !device.isOn}
+              value={device.temperature ?? 22}
+              onChange={(event) => onTemperatureChange(Number(event.target.value))}
+              className={styles.slider}
+            />
           </div>
         </div>
+      )}
+
+      {kind === "fridge" && (
+        <div className={styles.controls}>
+          <div className={styles.statusRow}>
+            <span>{copy.door}</span>
+            <strong>{device.isDoorOpen ? copy.doorOpen : copy.doorClosed}</strong>
+          </div>
+
+          <div className={styles.controlGroup}>
+            <label htmlFor="fridge-mode">{copy.fridgeMode}</label>
+            <div className={styles.modeGrid}>
+              {FRIDGE_MODES.map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  disabled={disabled}
+                  className={`${styles.modeButton} ${
+                    (device.mode ?? "Normal") === mode ? styles.active : ""
+                  }`}
+                  onClick={() => onModeChange(mode)}
+                >
+                  {copy.fridgeModes[mode]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.controlGroup}>
+            <label htmlFor="fridge-temp">
+              {copy.temperature}: {device.temperature ?? 4}°C
+            </label>
+            <input
+              id="fridge-temp"
+              type="range"
+              min="1"
+              max="8"
+              step="0.5"
+              disabled={disabled}
+              value={device.temperature ?? 4}
+              onChange={(event) => onTemperatureChange(Number(event.target.value))}
+              className={styles.slider}
+            />
+          </div>
+        </div>
+      )}
+
+      {kind === "unknown" && (
+        <p className={styles.help}>{copy.unsupportedDevice}</p>
       )}
     </div>
   );

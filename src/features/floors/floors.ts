@@ -10,7 +10,7 @@ export const FLOORS: Floor[] = [
     slug: "floor1",
     path: "/floors/floor1",
     floorKey: "ground",
-    modelPath: "/models/office1.glb",
+    modelPath: "/models/office.glb",
     bgImage: "/images/building/1.png",
     sectionKeys: ["reception", "lobby", "meeting", "waiting"],
   },

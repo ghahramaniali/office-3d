@@ -1,75 +1,81 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Device, MeshDevice } from "@/types/device";
-import { createMeshDevice, updateMeshDevice, deleteMeshDevice, getMeshDevices } from "@/features/devices/deviceApi";
+import { useState } from "react";
+import { toast } from "@/components/ui/toast";
+import { apiErrorMessage } from "@/features/devices/deviceApi";
 import { useDeviceStore } from "@/features/devices/deviceStore";
+import { useI18n } from "@/i18n/I18nProvider";
+import { SelectDropdown } from "./SelectDropdown";
 import styles from "./MeshDeviceEditPanel.module.css";
 
 interface MeshDeviceEditPanelProps {
   meshId: string;
   onClose: () => void;
-  onRefresh: () => void;
 }
 
-export function MeshDeviceEditPanel({ meshId, onClose, onRefresh }: MeshDeviceEditPanelProps) {
-  const { devices, meshDevices, loadDevices, loadMeshDevices } = useDeviceStore();
-  const [linkedDevice, setLinkedDevice] = useState<Device | null>(null);
-  const [selectedDeviceId, setSelectedDeviceId] = useState<string>("");
-  const [isEditing, setIsEditing] = useState(false);
+export function MeshDeviceEditPanel({ meshId, onClose }: MeshDeviceEditPanelProps) {
+  const { dictionary } = useI18n();
+  const copy = dictionary.viewer;
+  const {
+    deviceTypes,
+    devices,
+    meshDevices,
+    getDeviceByMeshId,
+    getMeshDeviceByMeshId,
+    assignMeshDevice,
+    unassignMeshDevice,
+  } = useDeviceStore();
+
+  const linkedDevice = getDeviceByMeshId(meshId);
+  const linkedMesh = getMeshDeviceByMeshId(meshId);
+  const linkedDeviceIds = new Set(meshDevices.map((item) => item.deviceId));
+
+  const [draftTypeId, setDraftTypeId] = useState<string | null>(null);
+  const [draftDeviceId, setDraftDeviceId] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    loadDevices();
-    loadMeshDevices();
-  }, [loadDevices, loadMeshDevices]);
+  const selectedTypeId = draftTypeId ?? linkedDevice?.deviceType.id ?? "";
+  const selectedDeviceId =
+    draftDeviceId ??
+    (linkedDevice && linkedDevice.deviceType.id === selectedTypeId ? linkedDevice.id : "");
 
-  useEffect(() => {
-    const meshDevice = useDeviceStore.getState().getDeviceByMeshId(meshId);
-    setLinkedDevice(meshDevice);
-    if (meshDevice) {
-      setSelectedDeviceId(meshDevice.id);
-    }
-  }, [meshId, meshDevices]);
+  const availableDevices = selectedTypeId
+    ? devices.filter((device) => device.deviceType.id === selectedTypeId)
+    : [];
 
-  const handleLink = async () => {
+  const typeLabel = (typeName: string) => {
+    const labels = copy.deviceTypes as Record<string, string>;
+    return labels[typeName] ?? typeName;
+  };
+
+  const handleTypeChange = (typeId: string) => {
+    setDraftTypeId(typeId);
+    setDraftDeviceId("");
+  };
+
+  const handleSave = async () => {
     if (!selectedDeviceId) return;
-
     setIsSaving(true);
     try {
-      if (linkedDevice) {
-        await updateMeshDevice(linkedDevice.id, { meshId, deviceId: selectedDeviceId });
-      } else {
-        await createMeshDevice({ meshId, deviceId: selectedDeviceId });
-      }
-      await loadMeshDevices();
-      const newLinkedDevice = useDeviceStore.getState().getDeviceByMeshId(meshId);
-      setLinkedDevice(newLinkedDevice);
-      setIsEditing(false);
-      onRefresh();
+      await assignMeshDevice(meshId, selectedDeviceId);
+      toast.success(copy.assignmentSaved);
     } catch (error) {
-      console.error("Failed to link device:", error);
+      toast.error(apiErrorMessage(error, copy.assignmentFailed));
     } finally {
       setIsSaving(false);
     }
   };
 
   const handleUnlink = async () => {
-    if (!linkedDevice) return;
-
+    if (!linkedMesh) return;
     setIsSaving(true);
     try {
-      const allMeshDevices = await getMeshDevices();
-      const meshDevice = allMeshDevices.find(md => md.meshId === meshId);
-      if (meshDevice) {
-        await deleteMeshDevice(meshDevice.id);
-        await loadMeshDevices();
-        setLinkedDevice(null);
-        setSelectedDeviceId("");
-        onRefresh();
-      }
+      await unassignMeshDevice(meshId);
+      setDraftTypeId("");
+      setDraftDeviceId("");
+      toast.success(copy.assignmentRemoved);
     } catch (error) {
-      console.error("Failed to unlink device:", error);
+      toast.error(apiErrorMessage(error, copy.assignmentFailed));
     } finally {
       setIsSaving(false);
     }
@@ -78,84 +84,93 @@ export function MeshDeviceEditPanel({ meshId, onClose, onRefresh }: MeshDeviceEd
   return (
     <div className={styles.panel}>
       <div className={styles.header}>
-        <h3>Mesh: {meshId}</h3>
-        <button onClick={onClose} className={styles.closeButton}>×</button>
+        <div>
+          <p className={styles.kicker}>{copy.editMode}</p>
+          <h3 dir="ltr">{meshId}</h3>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className={styles.closeButton}
+          aria-label={dictionary.common.close}
+        >
+          ×
+        </button>
       </div>
 
-      {linkedDevice && !isEditing ? (
+      {linkedDevice && (
         <div className={styles.linkedInfo}>
-          <div className={styles.deviceInfo}>
-            <span className={styles.label}>Linked Device:</span>
-            <span className={styles.deviceName}>{linkedDevice.name}</span>
-          </div>
+          <span className={styles.label}>{copy.linkedDevice}</span>
+          <span className={styles.deviceName}>{linkedDevice.name}</span>
           <div className={styles.deviceDetails}>
-            <span>{linkedDevice.deviceType.name}</span>
-            <span>{linkedDevice.location}</span>
-            <span className={linkedDevice.isOnline ? styles.online : styles.offline}>
-              {linkedDevice.isOnline ? "Online" : "Offline"}
-            </span>
-          </div>
-          <div className={styles.actions}>
-            <button onClick={() => setIsEditing(true)} className={styles.button}>
-              Change Device
-            </button>
-            <button onClick={handleUnlink} className={`${styles.button} ${styles.danger}`} disabled={isSaving}>
-              {isSaving ? "Unlinking..." : "Unlink"}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className={styles.editForm}>
-          <div className={styles.formGroup}>
-            <label className={styles.label}>Select Device:</label>
-            <select
-              value={selectedDeviceId}
-              onChange={(e) => setSelectedDeviceId(e.target.value)}
-              className={styles.select}
-            >
-              <option value="">-- Select a device --</option>
-              {devices.map((device) => (
-                <option key={device.id} value={device.id}>
-                  {device.name} ({device.deviceType.name})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {selectedDeviceId && (
-            <div className={styles.selectedDevice}>
-              {(() => {
-                const device = devices.find(d => d.id === selectedDeviceId);
-                if (!device) return null;
-                return (
-                  <div className={styles.deviceDetails}>
-                    <span>{device.deviceType.name}</span>
-                    <span>{device.location}</span>
-                    <span className={device.isOnline ? styles.online : styles.offline}>
-                      {device.isOnline ? "Online" : "Offline"}
-                    </span>
-                  </div>
-                );
-              })()}
-            </div>
-          )}
-
-          <div className={styles.actions}>
-            <button
-              onClick={handleLink}
-              className={styles.button}
-              disabled={!selectedDeviceId || isSaving}
-            >
-              {isSaving ? "Saving..." : linkedDevice ? "Update" : "Link"}
-            </button>
-            {linkedDevice && (
-              <button onClick={() => setIsEditing(false)} className={styles.button}>
-                Cancel
-              </button>
-            )}
+            <span>{typeLabel(linkedDevice.deviceType.name)}</span>
+            {linkedDevice.serialNumber && <span dir="ltr">{linkedDevice.serialNumber}</span>}
+            {linkedDevice.location && <span>{linkedDevice.location}</span>}
           </div>
         </div>
       )}
+
+      <div className={styles.editForm}>
+        <div className={styles.formGroup}>
+          <label className={styles.label} htmlFor="device-type-select">
+            {copy.chooseDeviceType}
+          </label>
+          <SelectDropdown
+            id="device-type-select"
+            value={selectedTypeId}
+            placeholder={copy.selectDeviceType}
+            onChange={handleTypeChange}
+            options={deviceTypes.map((type) => ({
+              value: type.id,
+              label: typeLabel(type.name),
+            }))}
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label} htmlFor="device-select">
+            {copy.chooseDevice}
+          </label>
+          <SelectDropdown
+            id="device-select"
+            value={selectedDeviceId}
+            placeholder={copy.selectDevice}
+            disabled={!selectedTypeId}
+            onChange={setDraftDeviceId}
+            options={availableDevices.map((device) => ({
+              value: device.id,
+              label: device.name,
+              hint: device.serialNumber ?? undefined,
+              suffix: linkedDeviceIds.has(device.id) ? copy.linkedSuffix : undefined,
+            }))}
+          />
+        </div>
+
+        {selectedTypeId && availableDevices.length === 0 && (
+          <p className={styles.help}>{copy.noDevicesForType}</p>
+        )}
+
+        <div className={styles.actions}>
+          <button
+            type="button"
+            onClick={handleSave}
+            className={styles.button}
+            disabled={!selectedDeviceId || isSaving || selectedDeviceId === linkedDevice?.id}
+          >
+            {isSaving ? copy.saving : copy.saveAssignment}
+          </button>
+          {linkedMesh && (
+            <button
+              type="button"
+              onClick={handleUnlink}
+              className={`${styles.button} ${styles.danger}`}
+              disabled={isSaving}
+            >
+              {copy.unlink}
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -67,6 +67,7 @@ public sealed class AuthDbContext : DbContext
         modelBuilder.Entity<MeshDevice>(entity =>
         {
             entity.HasIndex(md => md.MeshId).IsUnique();
+            entity.HasIndex(md => md.DeviceId);
             entity.Property(md => md.MeshId).HasMaxLength(100);
             entity.HasOne(md => md.Device)
                 .WithMany()

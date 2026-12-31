@@ -10,8 +10,7 @@ public sealed record DeviceTypeResponse(
 public sealed record DeviceResponse(
     Guid Id,
     string Name,
-    Guid DeviceTypeId,
-    string DeviceTypeName,
+    DeviceTypeResponse DeviceType,
     bool IsOnline,
     DateTime LastSeenAtUtc,
     DateTime CreatedAtUtc,
@@ -25,6 +24,20 @@ public sealed record DeviceResponse(
     int? Speed,
     string? Mode,
     bool? IsDoorOpen);
+
+public sealed class DeviceStateRequest
+{
+    public bool? IsOn { get; set; }
+
+    public double? Temperature { get; set; }
+
+    public int? Speed { get; set; }
+
+    [StringLength(20)]
+    public string? Mode { get; set; }
+
+    public bool? IsDoorOpen { get; set; }
+}
 
 public sealed class MeshDeviceRequest
 {

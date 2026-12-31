@@ -13,6 +13,11 @@ public static class AuthText
     public const string UserNotFound = "user_not_found";
     public const string InvalidRequest = "invalid_request";
     public const string ServerError = "server_error";
+    public const string DeviceNotFound = "device_not_found";
+    public const string MeshDeviceNotFound = "mesh_device_not_found";
+    public const string MeshAlreadyAssigned = "mesh_already_assigned";
+    public const string DeviceAlreadyAssigned = "device_already_assigned";
+    public const string InvalidDeviceState = "invalid_device_state";
 
     private static readonly Dictionary<string, string> English = new()
     {
@@ -27,6 +32,11 @@ public static class AuthText
         [UserNotFound] = "User was not found.",
         [InvalidRequest] = "The request is not valid",
         [ServerError] = "Internal server error",
+        [DeviceNotFound] = "Device was not found.",
+        [MeshDeviceNotFound] = "Mesh assignment was not found.",
+        [MeshAlreadyAssigned] = "This mesh is already assigned to a device.",
+        [DeviceAlreadyAssigned] = "This device is already assigned to another mesh.",
+        [InvalidDeviceState] = "The device state is not valid.",
     };
 
     private static readonly Dictionary<string, string> Persian = new()
@@ -42,6 +52,11 @@ public static class AuthText
         [UserNotFound] = "کاربر یافت نشد.",
         [InvalidRequest] = "درخواست نامعتبر است",
         [ServerError] = "خطای داخلی سرور",
+        [DeviceNotFound] = "دستگاه یافت نشد.",
+        [MeshDeviceNotFound] = "اتصال مش یافت نشد.",
+        [MeshAlreadyAssigned] = "این مش قبلاً به یک دستگاه وصل شده است.",
+        [DeviceAlreadyAssigned] = "این دستگاه قبلاً به مش دیگری وصل شده است.",
+        [InvalidDeviceState] = "وضعیت دستگاه معتبر نیست.",
     };
 
     public static bool IsKey(string value) => English.ContainsKey(value);

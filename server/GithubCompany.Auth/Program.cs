@@ -83,6 +83,8 @@ await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
     await db.Database.EnsureCreatedAsync();
+    await db.Database.ExecuteSqlRawAsync(
+        "DROP INDEX IF EXISTS \"IX_MeshDevices_DeviceId_Unique\";");
     await IdentitySeeder.SeedAsync(db, app.Configuration);
     await DeviceSeeder.SeedAsync(db);
 }

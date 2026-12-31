@@ -1,110 +1,61 @@
 using GithubCompany.Auth.Contracts;
-using GithubCompany.Auth.Data;
-using GithubCompany.Auth.Data.Entities;
 using GithubCompany.Auth.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace GithubCompany.Auth.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/devices")]
 public sealed class DeviceController : ControllerBase
 {
     private readonly DeviceService _deviceService;
-    private readonly AuthDbContext _db;
 
-    public DeviceController(DeviceService deviceService, AuthDbContext db)
+    public DeviceController(DeviceService deviceService)
     {
         _deviceService = deviceService;
-        _db = db;
     }
 
     [HttpGet("types")]
     public async Task<ActionResult<List<DeviceTypeResponse>>> GetDeviceTypes(CancellationToken cancellationToken)
     {
-        var types = await _db.DeviceTypes
-            .Select(dt => new DeviceTypeResponse(dt.Id, dt.Name, dt.Description))
-            .ToListAsync(cancellationToken);
-        return Ok(types);
+        return Ok(await _deviceService.GetDeviceTypesAsync(cancellationToken));
     }
 
     [HttpGet]
     public async Task<ActionResult<List<DeviceResponse>>> GetDevices(CancellationToken cancellationToken)
     {
-        var devices = await _db.Devices
-            .Include(d => d.DeviceType)
-            .Select(d => new DeviceResponse(
-                d.Id,
-                d.Name,
-                d.DeviceTypeId,
-                d.DeviceType.Name,
-                d.IsOnline,
-                d.LastSeenAtUtc,
-                d.CreatedAtUtc,
-                d.Location,
-                d.MacAddress,
-                d.SerialNumber,
-                d.Brightness,
-                d.Color,
-                d.IsOn,
-                d.Temperature,
-                d.Speed,
-                d.Mode,
-                d.IsDoorOpen))
-            .ToListAsync(cancellationToken);
-        return Ok(devices);
-    }
-
-    [HttpGet("{id}")]
-    public async Task<ActionResult<DeviceResponse>> GetDevice(Guid id, CancellationToken cancellationToken)
-    {
-        var device = await _db.Devices
-            .Include(d => d.DeviceType)
-            .Where(d => d.Id == id)
-            .Select(d => new DeviceResponse(
-                d.Id,
-                d.Name,
-                d.DeviceTypeId,
-                d.DeviceType.Name,
-                d.IsOnline,
-                d.LastSeenAtUtc,
-                d.CreatedAtUtc,
-                d.Location,
-                d.MacAddress,
-                d.SerialNumber,
-                d.Brightness,
-                d.Color,
-                d.IsOn,
-                d.Temperature,
-                d.Speed,
-                d.Mode,
-                d.IsDoorOpen))
-            .FirstOrDefaultAsync(cancellationToken);
-
-        if (device is null)
-        {
-            return NotFound(new { message = "Device not found" });
-        }
-
-        return Ok(device);
+        return Ok(await _deviceService.GetDevicesAsync(cancellationToken));
     }
 
     [HttpGet("mesh")]
     public async Task<ActionResult<List<MeshDeviceResponse>>> GetAllMeshDevices(CancellationToken cancellationToken)
     {
-        var meshDevices = await _deviceService.GetAllMeshDevicesAsync(cancellationToken);
-        return Ok(meshDevices);
+        return Ok(await _deviceService.GetAllMeshDevicesAsync(cancellationToken));
     }
 
-    [HttpGet("mesh/{id}")]
+    [HttpGet("mesh/by-mesh/{meshId}")]
+    public async Task<ActionResult<MeshDeviceResponse>> GetMeshDeviceByMeshId(
+        string meshId,
+        CancellationToken cancellationToken)
+    {
+        var meshDevice = await _deviceService.GetMeshDeviceByMeshIdAsync(meshId, cancellationToken);
+        if (meshDevice is null)
+        {
+            return NotFound(new { message = AuthText.For(Request, AuthText.MeshDeviceNotFound) });
+        }
+
+        return Ok(meshDevice);
+    }
+
+    [HttpGet("mesh/{id:guid}")]
     public async Task<ActionResult<MeshDeviceResponse>> GetMeshDevice(Guid id, CancellationToken cancellationToken)
     {
         var meshDevice = await _deviceService.GetMeshDeviceAsync(id, cancellationToken);
         if (meshDevice is null)
         {
-            return NotFound(new { message = "Mesh device not found" });
+            return NotFound(new { message = AuthText.For(Request, AuthText.MeshDeviceNotFound) });
         }
 
         return Ok(meshDevice);
@@ -115,39 +66,82 @@ public sealed class DeviceController : ControllerBase
         MeshDeviceRequest request,
         CancellationToken cancellationToken)
     {
-        var meshDevice = await _deviceService.CreateMeshDeviceAsync(request, cancellationToken);
-        if (meshDevice is null)
+        var (meshDevice, error) = await _deviceService.CreateMeshDeviceAsync(request, cancellationToken);
+        if (error is not null)
         {
-            return BadRequest(new { message = "Device not found" });
+            return MapMeshError(error);
         }
 
-        return CreatedAtAction(nameof(GetMeshDevice), new { id = meshDevice.Id }, meshDevice);
+        return CreatedAtAction(nameof(GetMeshDevice), new { id = meshDevice!.Id }, meshDevice);
     }
 
-    [HttpPut("mesh/{id}")]
+    [HttpPut("mesh/{id:guid}")]
     public async Task<ActionResult<MeshDeviceResponse>> UpdateMeshDevice(
         Guid id,
         MeshDeviceRequest request,
         CancellationToken cancellationToken)
     {
-        var meshDevice = await _deviceService.UpdateMeshDeviceAsync(id, request, cancellationToken);
-        if (meshDevice is null)
+        var (meshDevice, error) = await _deviceService.UpdateMeshDeviceAsync(id, request, cancellationToken);
+        if (error is not null)
         {
-            return NotFound(new { message = "Mesh device not found" });
+            return MapMeshError(error);
         }
 
         return Ok(meshDevice);
     }
 
-    [HttpDelete("mesh/{id}")]
+    [HttpDelete("mesh/{id:guid}")]
     public async Task<IActionResult> DeleteMeshDevice(Guid id, CancellationToken cancellationToken)
     {
         var deleted = await _deviceService.DeleteMeshDeviceAsync(id, cancellationToken);
         if (!deleted)
         {
-            return NotFound(new { message = "Mesh device not found" });
+            return NotFound(new { message = AuthText.For(Request, AuthText.MeshDeviceNotFound) });
         }
 
         return NoContent();
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<DeviceResponse>> GetDevice(Guid id, CancellationToken cancellationToken)
+    {
+        var device = await _deviceService.GetDeviceAsync(id, cancellationToken);
+        if (device is null)
+        {
+            return NotFound(new { message = AuthText.For(Request, AuthText.DeviceNotFound) });
+        }
+
+        return Ok(device);
+    }
+
+    [HttpPatch("{id:guid}")]
+    public async Task<ActionResult<DeviceResponse>> UpdateDeviceState(
+        Guid id,
+        DeviceStateRequest request,
+        CancellationToken cancellationToken)
+    {
+        var (device, error) = await _deviceService.UpdateDeviceStateAsync(id, request, cancellationToken);
+        if (error == AuthText.DeviceNotFound)
+        {
+            return NotFound(new { message = AuthText.For(Request, error) });
+        }
+
+        if (error is not null)
+        {
+            return BadRequest(new { message = AuthText.For(Request, error) });
+        }
+
+        return Ok(device);
+    }
+
+    private ActionResult MapMeshError(string error)
+    {
+        var message = AuthText.For(Request, error);
+        return error switch
+        {
+            AuthText.DeviceNotFound or AuthText.MeshDeviceNotFound => NotFound(new { message }),
+            AuthText.MeshAlreadyAssigned => Conflict(new { message }),
+            _ => BadRequest(new { message }),
+        };
     }
 }
